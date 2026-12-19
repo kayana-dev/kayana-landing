@@ -7,11 +7,11 @@ const DRAFTS: Record<string, string> = {
   // Site settings
   'Book a Session': 'Pesan Sesi',
   'Kayana Moment — Graduation Photography Agency': 'Kayana Moment — Jasa Fotografi Wisuda',
-  'We make your Graduation effortless captured. Professional graduation photography, portraits, and event coverage.':
+  'We make your Graduation effortlessly captured. Professional graduation photography, portraits, and event coverage.':
     'Abadikan momen wisudamu tanpa repot. Fotografi wisuda profesional, potret, dan dokumentasi acara.',
 
   // Hero
-  'We make your Graduation effortless captured.': 'Abadikan wisudamu *tanpa repot*.',
+  'We make your Graduation effortlessly captured.': 'Abadikan wisudamu *tanpa repot*.',
   'A Symphony of Toques': 'Simfoni Toga',
   'Last Bell, First Chapter': 'Akhir Kuliah, Awal Cerita',
   'Graduate holding cap': 'Wisudawati memegang topi toga',
