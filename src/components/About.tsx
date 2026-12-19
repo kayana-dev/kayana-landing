@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import Divider from "@/components/ui/Divider";
 import Headline from "@/components/ui/Headline";
@@ -54,10 +55,10 @@ function StatNumber({
   started: boolean;
 }) {
   const count = useCountUp(value, 1200, started);
+  const format = useFormatter();
   return (
     <>
-      {/* Fixed locale so server and client markup match; #10 swaps in the active locale */}
-      {count.toLocaleString("en-US")}
+      {format.number(count)}
       {suffix}
     </>
   );

@@ -1,6 +1,6 @@
 import {HomeIcon} from '@sanity/icons/Home'
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {defineHeadline, defineImage} from '../helpers'
+import {defineHeadline, defineImage, localized} from '../helpers'
 
 export const hero = defineType({
   name: 'hero',
@@ -8,7 +8,9 @@ export const hero = defineType({
   type: 'document',
   icon: HomeIcon,
   fields: [
-    defineHeadline({name: 'headline', title: 'Headline', max: 60}),
+    ...localized(
+      defineHeadline({name: 'headline', title: 'Headline', max: 60}),
+    ),
     defineImage({
       name: 'background',
       title: 'Background photo',
@@ -25,12 +27,14 @@ export const hero = defineType({
         defineArrayMember({
           type: 'image',
           fields: [
-            defineField({
-              name: 'alt',
-              title: 'Alt text',
-              type: 'string',
-              validation: (rule) => rule.required().max(160),
-            }),
+            ...localized(
+              defineField({
+                name: 'alt',
+                title: 'Alt text',
+                type: 'string',
+                validation: (rule) => rule.required().max(160),
+              }),
+            ),
           ],
           preview: {
             select: {media: 'asset', title: 'alt'},
@@ -49,11 +53,13 @@ export const hero = defineType({
           type: 'object',
           name: 'credit',
           fields: [
-            defineField({
-              name: 'title',
-              type: 'string',
-              validation: (rule) => rule.required().max(40),
-            }),
+            ...localized(
+              defineField({
+                name: 'title',
+                type: 'string',
+                validation: (rule) => rule.required().max(40),
+              }),
+            ),
             defineField({
               name: 'meta',
               type: 'string',

@@ -9,7 +9,6 @@ export type AnalyticsEvents = {
   contact_click: { channel: "whatsapp" | "email" | "instagram" };
   project_filter: { category: string };
   explore_more_click: Record<string, never>;
-  // Reserved for locale switching (#10)
   locale_switch: { locale: string };
 };
 

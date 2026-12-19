@@ -1,6 +1,6 @@
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {defineField, defineType} from 'sanity'
-import {defineHeadline, defineImage} from '../helpers'
+import {defineHeadline, defineImage, localized} from '../helpers'
 
 const eyebrow = defineField({
   name: 'eyebrow',
@@ -30,20 +30,26 @@ export const home = defineType({
       options: {collapsible: false},
       description: 'The section header. The photos themselves are under Projects.',
       fields: [
-        eyebrow,
-        defineHeadline({name: 'title', title: 'Title', max: 80}),
-        defineField({
-          name: 'blurb',
-          type: 'text',
-          rows: 3,
-          validation: (rule) => rule.required().max(200),
-        }),
-        defineField({
-          name: 'ctaLabel',
-          title: 'Link label',
-          type: 'string',
-          validation: (rule) => rule.max(30),
-        }),
+        ...localized(eyebrow),
+        ...localized(
+          defineHeadline({name: 'title', title: 'Title', max: 80}),
+        ),
+        ...localized(
+          defineField({
+            name: 'blurb',
+            type: 'text',
+            rows: 3,
+            validation: (rule) => rule.required().max(200),
+          }),
+        ),
+        ...localized(
+          defineField({
+            name: 'ctaLabel',
+            title: 'Link label',
+            type: 'string',
+            validation: (rule) => rule.max(30),
+          }),
+        ),
         defineField({
           name: 'ctaHref',
           title: 'Link URL',
@@ -68,13 +74,17 @@ export const home = defineType({
       options: {collapsible: false},
       description: 'The section header. The quotes themselves are under Testimonials.',
       fields: [
-        eyebrow,
-        defineHeadline({name: 'title', title: 'Title', max: 40}),
-        defineField({
-          name: 'blurb',
-          type: 'string',
-          validation: (rule) => rule.required().max(80),
-        }),
+        ...localized(eyebrow),
+        ...localized(
+          defineHeadline({name: 'title', title: 'Title', max: 40}),
+        ),
+        ...localized(
+          defineField({
+            name: 'blurb',
+            type: 'string',
+            validation: (rule) => rule.required().max(80),
+          }),
+        ),
         defineImage({
           name: 'background',
           title: 'Background photo',
@@ -97,7 +107,10 @@ export const home = defineType({
       group: 'contact',
       options: {collapsible: false},
       description: 'Contact details themselves are under Site settings.',
-      fields: [eyebrow, defineHeadline({name: 'title', title: 'Title', max: 60})],
+      fields: [
+        ...localized(eyebrow),
+        ...localized(defineHeadline({name: 'title', title: 'Title', max: 60})),
+      ],
     }),
   ],
   preview: {prepare: () => ({title: 'Home page sections'})},

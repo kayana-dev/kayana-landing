@@ -1,5 +1,6 @@
 import {CogIcon} from '@sanity/icons/Cog'
 import {defineField, defineType} from 'sanity'
+import {localized} from '../helpers'
 
 export const siteSettings = defineType({
   name: 'siteSettings',
@@ -40,14 +41,16 @@ export const siteSettings = defineType({
       group: 'contact',
       validation: (rule) => rule.required().max(30),
     }),
-    defineField({
-      name: 'bookingLabel',
-      title: 'Booking button label',
-      type: 'string',
-      initialValue: 'Book a Session',
-      group: 'contact',
-      validation: (rule) => rule.required().max(24),
-    }),
+    ...localized(
+      defineField({
+        name: 'bookingLabel',
+        title: 'Booking button label',
+        type: 'string',
+        initialValue: 'Book a Session',
+        group: 'contact',
+        validation: (rule) => rule.required().max(24),
+      }),
+    ),
     defineField({
       name: 'email',
       title: 'Email',
@@ -81,21 +84,25 @@ export const siteSettings = defineType({
       group: 'seo',
       options: {collapsible: false},
       fields: [
-        defineField({
-          name: 'title',
-          title: 'Page title',
-          type: 'string',
-          description: 'Shown in the browser tab and search results.',
-          validation: (rule) => rule.required().max(70).warning('Keep it under 70 characters'),
-        }),
-        defineField({
-          name: 'description',
-          title: 'Meta description',
-          type: 'text',
-          rows: 3,
-          validation: (rule) =>
-            rule.required().max(160).warning('Search engines truncate after ~160 characters'),
-        }),
+        ...localized(
+          defineField({
+            name: 'title',
+            title: 'Page title',
+            type: 'string',
+            description: 'Shown in the browser tab and search results.',
+            validation: (rule) => rule.required().max(70).warning('Keep it under 70 characters'),
+          }),
+        ),
+        ...localized(
+          defineField({
+            name: 'description',
+            title: 'Meta description',
+            type: 'text',
+            rows: 3,
+            validation: (rule) =>
+              rule.required().max(160).warning('Search engines truncate after ~160 characters'),
+          }),
+        ),
         defineField({
           name: 'ogImage',
           title: 'Share image',

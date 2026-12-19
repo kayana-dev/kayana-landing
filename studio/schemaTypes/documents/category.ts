@@ -1,5 +1,6 @@
 import {TagIcon} from '@sanity/icons/Tag'
 import {defineField, defineType} from 'sanity'
+import {localized} from '../helpers'
 
 export const category = defineType({
   name: 'category',
@@ -7,11 +8,13 @@ export const category = defineType({
   type: 'document',
   icon: TagIcon,
   fields: [
-    defineField({
-      name: 'title',
-      type: 'string',
-      description: 'Shown as a filter above the project photos.',
-      validation: (rule) => rule.required().max(20),
-    }),
+    ...localized(
+      defineField({
+        name: 'title',
+        type: 'string',
+        description: 'Shown as a filter above the project photos.',
+        validation: (rule) => rule.required().max(20),
+      }),
+    ),
   ],
 })

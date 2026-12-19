@@ -1,4 +1,32 @@
-import {defineArrayMember, defineField, type PortableTextBlock} from 'sanity'
+import {defineArrayMember, defineField, type FieldDefinition, type PortableTextBlock} from 'sanity'
+
+/**
+ * A translatable field: the English field, followed by an optional Indonesian twin named
+ * `<field>_id` with the same limits. The site falls back to English while the twin is empty
+ * (`t()` in src/sanity/queries.ts). Spread the result into `fields`.
+ */
+export function localized(field: FieldDefinition): FieldDefinition[] {
+  const title = field.title ?? field.name.charAt(0).toUpperCase() + field.name.slice(1)
+  // Each field type narrows its own rule; only methods shared by all of them are used here
+  const validation = field.validation as ((rule: any) => any) | undefined
+
+  return [
+    field,
+    {
+      ...field,
+      name: `${field.name}_id`,
+      title: `${title} (Indonesian)`,
+      description: 'Shown to Indonesian visitors. English is used while this is empty.',
+      initialValue: undefined,
+      validation: (rule: any) => [
+        validation ? validation(rule).optional() : rule,
+        rule.custom((value: unknown, {parent}: {parent?: Record<string, unknown>}) =>
+          value || !parent?.[field.name] ? true : 'Not translated yet',
+        ).warning(),
+      ],
+    } as FieldDefinition,
+  ]
+}
 
 /**
  * Plain-text length of a Portable Text value.
@@ -93,15 +121,17 @@ export function defineImage({
     description,
     options: {hotspot: true},
     fields: [
-      defineField({
-        name: 'alt',
-        title: 'Alt text',
-        type: 'string',
-        description: decorative
-          ? 'Optional — this image is decorative.'
-          : 'Describe the photo for screen readers and search engines.',
-        validation: (rule) => (decorative ? rule.max(160) : rule.required().max(160)),
-      }),
+      ...localized(
+        defineField({
+          name: 'alt',
+          title: 'Alt text',
+          type: 'string',
+          description: decorative
+            ? 'Optional — this image is decorative.'
+            : 'Describe the photo for screen readers and search engines.',
+          validation: (rule) => (decorative ? rule.max(160) : rule.required().max(160)),
+        }),
+      ),
     ],
     validation: (rule) => rule.required(),
   })

@@ -1,6 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { hasLocale } from "next-intl";
+import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
+import { routing } from "@/i18n/routing";
 import { croppedDimensions, urlFor } from "@/sanity/image";
 import { sanityFetch } from "@/sanity/live";
 import { HOME_PAGE_QUERY } from "@/sanity/queries";
@@ -18,9 +21,17 @@ const VEIL = "rgba(0, 0, 0, 0.3)";
 
 const font = (file: string) => readFile(join(process.cwd(), "src/app/fonts", file));
 
-export default async function OpengraphImage() {
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+// Runs as a route handler, where next/root-params (and so getLocale) isn't available
+export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+
   const [{ data }, roman, italic] = await Promise.all([
-    sanityFetch({ query: HOME_PAGE_QUERY, stega: false }),
+    sanityFetch({ query: HOME_PAGE_QUERY, params: { locale }, stega: false }),
     font("Fraunces-Roman-Display.ttf"),
     font("Fraunces-Italic-Display.ttf"),
   ]);

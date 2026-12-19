@@ -1,11 +1,19 @@
 import type { SEO_QUERY_RESULT } from "@/sanity/types";
+import { LOCALES, localePath } from "@/i18n/locales";
+import type { Locale } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 
 /**
  * Business details for search engines. Testimonials are left out on purpose: Google treats
  * reviews a business publishes about itself as ineligible.
  */
-export default function JsonLd({ settings }: { settings: SEO_QUERY_RESULT }) {
+export default function JsonLd({
+  settings,
+  locale,
+}: {
+  settings: SEO_QUERY_RESULT;
+  locale: Locale;
+}) {
   if (!settings?.siteName) return null;
   const { siteName, seo, whatsappNumber, email, instagram, location } = settings;
 
@@ -17,15 +25,15 @@ export default function JsonLd({ settings }: { settings: SEO_QUERY_RESULT }) {
         "@id": `${siteUrl}/#website`,
         name: siteName,
         url: siteUrl,
-        inLanguage: "en",
+        inLanguage: Object.keys(LOCALES),
       },
       {
         "@type": "ProfessionalService",
         "@id": `${siteUrl}/#business`,
         name: siteName,
-        url: siteUrl,
+        url: new URL(localePath(locale), siteUrl).href,
         description: seo?.description ?? undefined,
-        image: seo?.ogImage ?? `${siteUrl}/opengraph-image`,
+        image: seo?.ogImage ?? `${siteUrl}/${locale}/opengraph-image`,
         telephone: whatsappNumber ? `+${whatsappNumber}` : undefined,
         email: email ?? undefined,
         address: location ?? undefined,
