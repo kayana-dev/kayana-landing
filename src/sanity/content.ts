@@ -1,4 +1,5 @@
 import { stegaClean } from "next-sanity";
+import { UI } from "@/lib/ui-strings";
 import type { HOME_PAGE_QUERY_RESULT } from "./types";
 
 /** Shapes the section components receive, derived from HOME_PAGE_QUERY. */
@@ -20,5 +21,7 @@ export type SanityImageValue = NonNullable<HeroContent["background"]>;
 export function whatsappHref(settings: Settings | null) {
   // Stega characters would corrupt the wa.me URL in draft mode
   const number = stegaClean(settings?.whatsappNumber);
-  return number ? `https://wa.me/${number}` : undefined;
+  return number
+    ? `https://wa.me/${number}?text=${encodeURIComponent(UI.whatsappMessage)}`
+    : undefined;
 }
