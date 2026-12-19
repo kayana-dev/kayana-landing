@@ -40,8 +40,8 @@ export const HOME_PAGE_QUERY = defineQuery(`{
   }
 }`);
 
-/** Metadata only — fetched with stega off so it never leaks into <head>. */
+/** Metadata and structured data — fetched with stega off so it never leaks into <head>. */
 export const SEO_QUERY = defineQuery(`*[_type == "siteSettings" && _id == "siteSettings"][0]{
-  siteName,
+  siteName, whatsappNumber, email, instagram, location,
   seo { title, description, "ogImage": ogImage.asset->url }
 }`);

@@ -5,7 +5,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 
 // Hard-coded on purpose: a 404 shouldn't depend on the CMS being reachable
 export const metadata: Metadata = {
-  title: "Page not found — Kayana Moment",
+  title: "Page not found",
 };
 
 export default function NotFound() {
