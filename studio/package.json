@@ -8,7 +8,8 @@
     "build": "sanity build",
     "deploy": "sanity deploy",
     "typegen": "sanity schema extract --path ./schema.json --force && sanity typegen generate",
-    "seed": "sanity exec scripts/seed.ts --with-user-token"
+    "seed": "sanity exec scripts/seed.ts --with-user-token",
+    "translate:id": "sanity exec scripts/translate-id.ts --with-user-token"
   },
   "dependencies": {
     "@sanity/icons": "^5.2.3",

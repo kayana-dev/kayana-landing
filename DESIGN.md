@@ -129,6 +129,12 @@ Renders a Sanity headline field inline (the caller owns the element and the `typ
 ```
 `next/image` backed by the Sanity CDN, which applies the editor's crop and hotspot. Pass `aspect` (height ÷ width) with `fill` to crop around the hotspot; without `aspect`, a `fill` image is positioned on the hotspot via `object-position`. Use `preload` plus `fetchPriority="high"` on the LCP image only, and `loading="eager"` + `fetchPriority="low"` on other above-the-fold images so they don't compete with it (low also stops React from auto-preloading them).
 
+### `LocaleSwitcher` — `ID / EN`
+```tsx
+<LocaleSwitcher />
+```
+Plain `type-meta` text on ink or photo surfaces: active locale in `paper`, the other at `/60`. No dropdown, flags, pill or box. Appears in the desktop nav, the mobile menu and the footer. Indonesian runs longer than English, so check headlines and the nav in both languages.
+
 ### Recurring patterns
 - **Section header row:** eyebrow plus `type-title` on the left; a short `type-caption` blurb plus a `Button` link on the right, aligned to the bottom. A `Divider` follows. See `RecentFeed.tsx`.
 - **Ruled columns:** equal columns separated by vertical hairlines, with no card chrome. See `About.tsx` (stats) and `Testimonials.tsx` (quotes).

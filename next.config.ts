@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 // Only these origins may frame the site: the hosted Studio and the Sanity
 // Dashboard (Presentation tool), plus local `sanity dev` in development.
@@ -51,4 +52,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default createNextIntlPlugin()(nextConfig);

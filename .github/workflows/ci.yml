@@ -25,6 +25,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm lint:design
+      - run: pnpm lint:i18n
       - run: pnpm typecheck
       - run: pnpm build
 
