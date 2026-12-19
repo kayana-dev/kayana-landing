@@ -1,6 +1,7 @@
 "use client";
 
 import { stegaClean } from "next-sanity";
+import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { useReveal } from "@/hooks/useScrollAnimation";
 import { analyticsAttrs } from "@/lib/analytics";
@@ -13,8 +14,6 @@ import Section from "@/components/ui/Section";
 import SectionLabel from "@/components/ui/SectionLabel";
 import type { Project, ProjectsHeader } from "@/sanity/content";
 
-const ALL = "All";
-
 export default function RecentFeed({
   header,
   projects,
@@ -23,13 +22,15 @@ export default function RecentFeed({
   projects: Project[];
 }) {
   const { ref } = useReveal({ threshold: 0.1 });
-  const [activeFilter, setActiveFilter] = useState(ALL);
+  const [activeFilter, setActiveFilter] = useState<string | null>(null);
   const titleId = useId();
+  const t = useTranslations("Projects");
 
+  // null shows every project
   // Category titles carry invisible edit markers in preview — compare the clean text
-  const filters = [ALL, ...new Set(projects.map((project) => stegaClean(project.category) ?? ""))];
+  const filters = [null, ...new Set(projects.map((project) => stegaClean(project.category) ?? ""))];
   const visibleProjects =
-    activeFilter === ALL
+    activeFilter === null
       ? projects
       : projects.filter((project) => stegaClean(project.category) === activeFilter);
 
@@ -68,18 +69,18 @@ export default function RecentFeed({
       <div className="reveal mb-8 flex flex-wrap gap-2" style={{ "--i": 1 } as React.CSSProperties}>
         {filters.map((filter) => (
           <Pill
-            key={filter}
+            key={filter ?? ""}
             tone="ink"
             active={activeFilter === filter}
             onClick={() => setActiveFilter(filter)}
             // Count filter changes, not repeat clicks on the active one
             analytics={
-              filter === ALL || filter === activeFilter
+              filter === null || filter === activeFilter
                 ? undefined
                 : analyticsAttrs("project_filter", { category: filter })
             }
           >
-            {filter}
+            {filter ?? t("all")}
           </Pill>
         ))}
       </div>

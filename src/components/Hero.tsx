@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useId } from "react";
 import Headline from "@/components/ui/Headline";
 import SanityImage from "@/components/ui/SanityImage";
@@ -6,6 +7,7 @@ import { croppedDimensions } from "@/sanity/image";
 
 export default function Hero({ hero }: { hero: HeroContent | null }) {
   const titleId = useId();
+  const t = useTranslations("Hero");
   const [left, middle, right] = hero?.cutouts ?? [];
 
   return (
@@ -62,7 +64,7 @@ export default function Hero({ hero }: { hero: HeroContent | null }) {
 
             {/* Scroll indicator */}
             <div className="scroll-indicator pointer-events-none mt-8 hidden flex-col items-start gap-2 md:flex">
-              <span className="type-meta text-paper/50">Scroll</span>
+              <span className="type-meta text-paper/50">{t("scroll")}</span>
               <svg
                 width="14"
                 height="22"

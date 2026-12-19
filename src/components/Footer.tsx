@@ -1,9 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useReveal } from "@/hooks/useScrollAnimation";
 import { analyticsAttrs } from "@/lib/analytics";
 import { NAV_LINKS } from "@/lib/navigation";
-import { UI } from "@/lib/ui-strings";
+import LocaleSwitcher from "@/components/LocaleSwitcher";
 import Divider from "@/components/ui/Divider";
 import Headline from "@/components/ui/Headline";
 import Section from "@/components/ui/Section";
@@ -20,13 +21,17 @@ export default function Footer({
 }) {
   const { ref } = useReveal({ threshold: 0.1 });
 
+  const t = useTranslations("Footer");
+  const tNav = useTranslations("Nav");
+  const tBooking = useTranslations("Booking");
+
   const email = stegaClean(settings?.email);
   const instagram = stegaClean(settings?.instagram);
   const contacts = [
     {
       channel: "whatsapp" as const,
       label: settings?.whatsappLabel,
-      href: whatsappHref(settings),
+      href: whatsappHref(settings, tBooking("whatsappMessage")),
       external: true,
     },
     {
@@ -86,25 +91,29 @@ export default function Footer({
         className="reveal flex flex-col items-center justify-between gap-6 md:flex-row"
         style={{ "--i": 2 } as React.CSSProperties}
       >
-        <nav aria-label={UI.footerNav} className="flex flex-wrap justify-center gap-6">
+        <nav aria-label={tNav("footer")} className="flex flex-wrap justify-center gap-6">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               className="link-underline type-caption text-paper/60 transition-colors hover:text-paper"
             >
-              {link.label}
+              {tNav(link.key)}
             </a>
           ))}
         </nav>
 
         <div className="flex flex-col items-center gap-2 text-center md:items-end md:text-right">
+          <LocaleSwitcher />
           <p className="type-meta text-paper/40">
-            ©{new Date().getFullYear()} {settings?.siteName}. All rights reserved.
+            {t("rights", {
+              year: String(new Date().getFullYear()),
+              siteName: settings?.siteName ?? "",
+            })}
           </p>
           <p className="type-meta text-paper/40">
-            {UI.privacyNote}
-            {email && ` ${UI.privacyQuestions} ${email}`}
+            {t("privacy")}
+            {email && ` ${t("privacyQuestions", { email })}`}
           </p>
         </div>
       </div>

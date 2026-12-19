@@ -1,7 +1,7 @@
 import {ImageIcon} from '@sanity/icons/Image'
 import {orderRankField, orderRankOrdering} from '@sanity/orderable-document-list'
 import {defineField, defineType} from 'sanity'
-import {defineImage} from '../helpers'
+import {defineImage, localized} from '../helpers'
 
 export const project = defineType({
   name: 'project',
@@ -10,11 +10,13 @@ export const project = defineType({
   icon: ImageIcon,
   orderings: [orderRankOrdering],
   fields: [
-    defineField({
-      name: 'title',
-      type: 'string',
-      validation: (rule) => rule.required().max(40),
-    }),
+    ...localized(
+      defineField({
+        name: 'title',
+        type: 'string',
+        validation: (rule) => rule.required().max(40),
+      }),
+    ),
     defineField({
       name: 'category',
       type: 'reference',

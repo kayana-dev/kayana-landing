@@ -1,6 +1,6 @@
 import {UsersIcon} from '@sanity/icons/Users'
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {defineHeadline} from '../helpers'
+import {defineHeadline, localized} from '../helpers'
 
 export const about = defineType({
   name: 'about',
@@ -8,12 +8,14 @@ export const about = defineType({
   type: 'document',
   icon: UsersIcon,
   fields: [
-    defineField({
-      name: 'eyebrow',
-      title: 'Section label',
-      type: 'string',
-      validation: (rule) => rule.required().max(24),
-    }),
+    ...localized(
+      defineField({
+        name: 'eyebrow',
+        title: 'Section label',
+        type: 'string',
+        validation: (rule) => rule.required().max(24),
+      }),
+    ),
     defineField({
       name: 'stats',
       title: 'Stats',
@@ -35,11 +37,13 @@ export const about = defineType({
               description: 'e.g. + or %',
               validation: (rule) => rule.max(2),
             }),
-            defineField({
-              name: 'label',
-              type: 'string',
-              validation: (rule) => rule.required().max(60),
-            }),
+            ...localized(
+              defineField({
+                name: 'label',
+                type: 'string',
+                validation: (rule) => rule.required().max(60),
+              }),
+            ),
           ],
           preview: {
             select: {value: 'value', suffix: 'suffix', label: 'label'},
@@ -52,19 +56,23 @@ export const about = defineType({
       ],
       validation: (rule) => rule.required().length(3),
     }),
-    defineField({
-      name: 'quoteEyebrow',
-      title: 'Quote label',
-      type: 'string',
-      validation: (rule) => rule.required().max(24),
-    }),
-    defineHeadline({
-      name: 'quote',
-      title: 'Quote',
-      description:
-        'Up to 220 characters, without quotation marks (they are added automatically). Italicise one word or phrase.',
-      max: 220,
-    }),
+    ...localized(
+      defineField({
+        name: 'quoteEyebrow',
+        title: 'Quote label',
+        type: 'string',
+        validation: (rule) => rule.required().max(24),
+      }),
+    ),
+    ...localized(
+      defineHeadline({
+        name: 'quote',
+        title: 'Quote',
+        description:
+          'Up to 220 characters, without quotation marks (they are added automatically). Italicise one word or phrase.',
+        max: 220,
+      }),
+    ),
     defineField({
       name: 'attribution',
       title: 'Attribution',

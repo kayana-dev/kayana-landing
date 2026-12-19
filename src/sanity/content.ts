@@ -17,8 +17,9 @@ export type Testimonial = PageData["testimonials"][number];
 export type HeadlineValue = NonNullable<HeroContent["headline"]>;
 export type SanityImageValue = NonNullable<HeroContent["background"]>;
 
-export function whatsappHref(settings: Settings | null) {
+/** `message` is prefilled in the chat; the visitor completes it before sending. */
+export function whatsappHref(settings: Settings | null, message: string) {
   // Stega characters would corrupt the wa.me URL in draft mode
   const number = stegaClean(settings?.whatsappNumber);
-  return number ? `https://wa.me/${number}` : undefined;
+  return number ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : undefined;
 }

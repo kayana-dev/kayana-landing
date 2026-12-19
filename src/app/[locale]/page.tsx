@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getLocale } from "next-intl/server";
+import JsonLd from "@/components/JsonLd";
 import SkipLink from "@/components/ui/SkipLink";
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
@@ -8,21 +10,46 @@ import CtaBanner1 from "@/components/CtaBanner1";
 import Testimonials from "@/components/Testimonials";
 import CtaBanner2 from "@/components/CtaBanner2";
 import Footer from "@/components/Footer";
+import { languageAlternates, LOCALES, localePath } from "@/i18n/locales";
+import { routing } from "@/i18n/routing";
 import { sanityFetch } from "@/sanity/live";
 import { HOME_PAGE_QUERY, SEO_QUERY } from "@/sanity/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { data } = await sanityFetch({ query: SEO_QUERY, stega: false, tags: ["sanity"] });
+  const locale = await getLocale();
+  const { data } = await sanityFetch({ query: SEO_QUERY, params: { locale }, stega: false, tags: ["sanity"] });
+
+  const title = data?.seo?.title ?? data?.siteName ?? undefined;
+  const description = data?.seo?.description ?? undefined;
 
   return {
-    title: data?.seo?.title ?? data?.siteName ?? undefined,
-    description: data?.seo?.description ?? undefined,
-    openGraph: data?.seo?.ogImage ? { images: [{ url: data.seo.ogImage }] } : undefined,
+    // absolute: the Studio title is already complete, so it skips the layout's template
+    title: title ? { absolute: title } : undefined,
+    description,
+    alternates: { canonical: localePath(locale), languages: languageAlternates() },
+    openGraph: {
+      type: "website",
+      url: localePath(locale),
+      siteName: data?.siteName ?? undefined,
+      title,
+      description,
+      locale: LOCALES[locale].openGraph,
+      alternateLocale: routing.locales
+        .filter((other) => other !== locale)
+        .map((other) => LOCALES[other].openGraph),
+      // Left out when the Studio has no share image, so opengraph-image.tsx applies
+      ...(data?.seo?.ogImage && { images: [{ url: data.seo.ogImage }] }),
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
 export default async function Home() {
-  const { data } = await sanityFetch({ query: HOME_PAGE_QUERY, tags: ["sanity"] });
+  const locale = await getLocale();
+  const [{ data }, { data: seo }] = await Promise.all([
+    sanityFetch({ query: HOME_PAGE_QUERY, params: { locale }, tags: ["sanity"] }),
+    sanityFetch({ query: SEO_QUERY, params: { locale }, stega: false, tags: ["sanity"] }),
+  ]);
   const { settings, hero, about, home, projects, testimonials } = data;
 
   // Fail loudly rather than serve a blank page: a failed build keeps the last deploy,
@@ -38,6 +65,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd settings={seo} locale={locale} />
       <SkipLink />
       <SiteHeader settings={settings} />
       <main id="main" tabIndex={-1} className="focus:outline-none">
