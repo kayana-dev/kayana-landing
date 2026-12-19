@@ -81,8 +81,9 @@ export default function Hero({ hero }: { hero: HeroContent | null }) {
           </div>
         </div>
 
-        {/* Right column — person assets */}
-        <div className="pointer-events-none absolute right-0 bottom-0 h-[55%] w-full md:relative md:h-full md:w-1/2 lg:w-[55%]">
+        {/* Right column — person assets. Shorter on portrait tablets, where full-height
+            cutouts would be wider than the column and cover each other */}
+        <div className="pointer-events-none absolute right-0 bottom-0 h-[55%] w-full md:relative md:h-full md:w-1/2 md:portrait:h-3/5 md:portrait:self-end lg:w-[55%]">
           {/* Middle — largest, lowest z. The LCP element, so it preloads */}
           <div className="absolute bottom-0 left-1/2 z-10 h-full -translate-x-1/2">
             <SanityImage
@@ -90,7 +91,7 @@ export default function Hero({ hero }: { hero: HeroContent | null }) {
               preload
               fetchPriority="high"
               sizes={cutoutSizes(middle, 1)}
-              className="anim-person h-full w-max object-cover"
+              className="anim-person h-full w-auto max-w-none"
               style={{ "--i": 1 } as React.CSSProperties}
             />
           </div>
