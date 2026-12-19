@@ -30,7 +30,7 @@ pnpm seed       # create any missing content (pass -- --replace to reset everyth
 
 ## Deploying (Vercel)
 
-Set these Environment Variables in the Vercel project (Production **and** Preview): `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_API_READ_TOKEN`, `NEXT_PUBLIC_SANITY_STUDIO_URL` (values in `.env.example`). `https://kayanamoment.vercel.app` is already allowed in Sanity CORS and is the Studio's preview URL. When a custom domain is added, run `npx sanity cors add https://<domain> --credentials` and update `studio/sanity.config.ts`.
+Set these Environment Variables in the Vercel project (Production **and** Preview): `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_API_READ_TOKEN`, `NEXT_PUBLIC_SANITY_STUDIO_URL` (values in `.env.example`). `https://kayanamoment.vercel.app` is already allowed in Sanity CORS and is the Studio's preview URL. Canonical URLs, the sitemap and share images follow the project's Vercel production domain (`src/lib/site.ts`); set `NEXT_PUBLIC_SITE_URL` only to override it. When a custom domain is added, redeploy, run `npx sanity cors add https://<domain> --credentials` and update `studio/sanity.config.ts`.
 
 ## Analytics
 

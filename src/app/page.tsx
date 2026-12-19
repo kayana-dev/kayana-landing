@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import SkipLink from "@/components/ui/SkipLink";
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
@@ -14,15 +15,33 @@ import { HOME_PAGE_QUERY, SEO_QUERY } from "@/sanity/queries";
 export async function generateMetadata(): Promise<Metadata> {
   const { data } = await sanityFetch({ query: SEO_QUERY, stega: false });
 
+  const title = data?.seo?.title ?? data?.siteName ?? undefined;
+  const description = data?.seo?.description ?? undefined;
+
   return {
-    title: data?.seo?.title ?? data?.siteName ?? undefined,
-    description: data?.seo?.description ?? undefined,
-    openGraph: data?.seo?.ogImage ? { images: [{ url: data.seo.ogImage }] } : undefined,
+    // absolute: the Studio title is already complete, so it skips the layout's template
+    title: title ? { absolute: title } : undefined,
+    description,
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      url: "/",
+      siteName: data?.siteName ?? undefined,
+      title,
+      description,
+      locale: "en_US",
+      // Left out when the Studio has no share image, so opengraph-image.tsx applies
+      ...(data?.seo?.ogImage && { images: [{ url: data.seo.ogImage }] }),
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
 export default async function Home() {
-  const { data } = await sanityFetch({ query: HOME_PAGE_QUERY });
+  const [{ data }, { data: seo }] = await Promise.all([
+    sanityFetch({ query: HOME_PAGE_QUERY }),
+    sanityFetch({ query: SEO_QUERY, stega: false }),
+  ]);
   const { settings, hero, about, home, projects, testimonials } = data;
 
   // Fail loudly rather than serve a blank page: a failed build keeps the last deploy,
@@ -38,6 +57,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd settings={seo} />
       <SkipLink />
       <SiteHeader settings={settings} />
       <main id="main" tabIndex={-1} className="focus:outline-none">

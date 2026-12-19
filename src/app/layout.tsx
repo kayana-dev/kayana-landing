@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { VisualEditing } from "next-sanity/visual-editing";
 import { draftMode } from "next/headers";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import Analytics from "@/components/Analytics";
+import { siteUrl } from "@/lib/site";
 import { SanityLive } from "@/sanity/live";
 import "./globals.css";
 
@@ -37,10 +38,16 @@ const jetbrainsMono = JetBrains_Mono({
 
 // Defaults for every route; the home page overrides them from Site settings
 export const metadata: Metadata = {
-  title: "Kayana Moment — Graduation Photography Agency",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Kayana Moment — Graduation Photography Agency",
+    template: "%s — Kayana Moment",
+  },
   description:
     "We make your Graduation effortless captured. Professional graduation photography, portraits, and event coverage.",
 };
+
+export const viewport: Viewport = { themeColor: "#0a0a0a" };
 
 export default async function RootLayout({
   children,

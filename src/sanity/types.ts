@@ -640,9 +640,13 @@ export type HOME_PAGE_QUERY_RESULT = {
 
 // Source: ../src/sanity/queries.ts
 // Variable: SEO_QUERY
-// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{  siteName,  seo { title, description, "ogImage": ogImage.asset->url }}
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{  siteName, whatsappNumber, email, instagram, location,  seo { title, description, "ogImage": ogImage.asset->url }}
 export type SEO_QUERY_RESULT = {
   siteName: string | null;
+  whatsappNumber: string | null;
+  email: string | null;
+  instagram: string | null;
+  location: string | null;
   seo: {
     title: string | null;
     description: string | null;
@@ -654,7 +658,7 @@ export type SEO_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '{\n  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    siteName, whatsappNumber, whatsappLabel, bookingLabel, email, instagram, location\n  },\n  "hero": *[_type == "hero" && _id == "hero"][0]{\n    headline,\n    background{\n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n},\n    cutouts[]{\n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n},\n    credits[]{ _key, title, meta }\n  },\n  "about": *[_type == "about" && _id == "about"][0]{\n    eyebrow,\n    stats[]{ _key, value, suffix, label },\n    quoteEyebrow, quote, attribution\n  },\n  "home": *[_type == "home" && _id == "home"][0]{\n    projects { eyebrow, title, blurb, ctaLabel, ctaHref },\n    ctaPrimary{ eyebrow, title, body, ctaLabel, note },\n    testimonials { eyebrow, title, blurb, background{\n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n} },\n    ctaClosing{ eyebrow, title, body, ctaLabel, note },\n    contact { eyebrow, title }\n  },\n  "projects": *[_type == "project" && defined(image.asset)] | order(orderRank) {\n    _id, title, "category": category->title, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n}\n  },\n  "testimonials": *[_type == "testimonial"] | order(orderRank) {\n    _id, quote, name, occasion\n  }\n}': HOME_PAGE_QUERY_RESULT;
-    '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n  siteName,\n  seo { title, description, "ogImage": ogImage.asset->url }\n}': SEO_QUERY_RESULT;
+    '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n  siteName, whatsappNumber, email, instagram, location,\n  seo { title, description, "ogImage": ogImage.asset->url }\n}': SEO_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
