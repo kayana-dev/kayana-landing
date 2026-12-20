@@ -4,16 +4,21 @@ import JsonLd from "@/components/JsonLd";
 import SkipLink from "@/components/ui/SkipLink";
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import RecentFeed from "@/components/RecentFeed";
-import CtaBanner1 from "@/components/CtaBanner1";
+import Gallery from "@/components/Gallery";
+import Story from "@/components/Story";
+import BehindTheScenes from "@/components/BehindTheScenes";
 import Testimonials from "@/components/Testimonials";
-import CtaBanner2 from "@/components/CtaBanner2";
 import Footer from "@/components/Footer";
 import { languageAlternates, LOCALES, localePath } from "@/i18n/locales";
 import { routing } from "@/i18n/routing";
 import { sanityFetch } from "@/sanity/live";
 import { HOME_PAGE_QUERY, SEO_QUERY } from "@/sanity/queries";
+
+/** Fewer photos than this look like a placeholder, so the gallery stays off the page. */
+const MIN_GALLERY_PHOTOS = 6;
+
+/** The story grid is built for exactly this many. */
+const STORY_PHOTOS = 4;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -50,11 +55,11 @@ export default async function Home() {
     sanityFetch({ query: HOME_PAGE_QUERY, params: { locale }, tags: ["sanity"] }),
     sanityFetch({ query: SEO_QUERY, params: { locale }, stega: false, tags: ["sanity"] }),
   ]);
-  const { settings, hero, about, home, projects, testimonials } = data;
+  const { settings, hero, home, projects, testimonials } = data;
 
   // Fail loudly rather than serve a blank page: a failed build keeps the last deploy,
   // and a failed revalidation keeps serving the last good render.
-  const missing = Object.entries({ settings, hero, about, home })
+  const missing = Object.entries({ settings, hero, home })
     .filter(([, doc]) => !doc)
     .map(([name]) => name);
   if (missing.length) {
@@ -63,18 +68,28 @@ export default async function Home() {
     );
   }
 
+  // A section without enough content stays off the page
+  const hasGallery = projects.length >= MIN_GALLERY_PHOTOS;
+  const hasTestimonials = testimonials.length > 0;
+  const { story, behindTheScenes } = home ?? {};
+
   return (
     <>
       <JsonLd settings={seo} locale={locale} />
       <SkipLink />
-      <SiteHeader settings={settings} />
+      <SiteHeader
+        settings={settings}
+        hasGallery={hasGallery}
+        hasTestimonials={hasTestimonials}
+      />
       <main id="main" tabIndex={-1} className="focus:outline-none">
-        <Hero hero={hero} />
-        <About about={about} />
-        <RecentFeed header={home?.projects ?? null} projects={projects} />
-        <CtaBanner1 cta={home?.ctaPrimary ?? null} />
-        <Testimonials header={home?.testimonials ?? null} testimonials={testimonials} />
-        <CtaBanner2 cta={home?.ctaClosing ?? null} />
+        <Hero hero={hero} settings={settings} />
+        {hasGallery && <Gallery header={home?.projects ?? null} projects={projects} />}
+        {story?.photos?.length === STORY_PHOTOS && <Story story={story} />}
+        {!!behindTheScenes?.photos?.length && <BehindTheScenes section={behindTheScenes} />}
+        {hasTestimonials && (
+          <Testimonials header={home?.testimonials ?? null} testimonials={testimonials} />
+        )}
       </main>
       <Footer header={home?.contact ?? null} settings={settings} />
     </>

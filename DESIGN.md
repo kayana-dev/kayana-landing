@@ -12,7 +12,7 @@ Adapted from an editorial gallery reference (Hugo & Marie). We keep its principl
 
 The photographs are the only chromatic event. The interface is a white gallery wall: hairline rules, text labels, and images, nothing else. Typography carries the personality. A **hairline serif (Fraunces 100–200)** sets ceremonial headlines, a **light sans (Inter 300/400)** handles every piece of UI, and a **mono (JetBrains Mono)** marks metadata. The feel is unhurried, confident and quiet. It is never loud or "salesy".
 
-**The system is defined by what it refuses:** color, shadows, glass, gradients, rounded corners, bold weights, and filled buttons. The single filled button is the sticky booking CTA.
+**The system is defined by what it refuses:** color, shadows, glass, gradients, rounded corners, bold weights, and filled buttons. The single filled button is the WhatsApp booking button.
 
 ---
 
@@ -38,8 +38,8 @@ On ink or photos, derive tints with opacity: `text-paper/60` (secondary), `text-
 | Surface | Use | Limit |
 |---|---|---|
 | **Paper** (`tone="paper"`) | Default for every section | — |
-| **Ink** (`tone="ink"`) | Anchor sections for rhythm: currently Projects and Footer | **Max two per page**, never adjacent |
-| **Photograph** | Full-bleed image plus a flat `bg-ink/75` or `bg-ink-pure/30` veil (Hero, Testimonials) | Image must carry the atmosphere; no gradients |
+| **Ink** (`tone="ink"`) | Anchor sections for rhythm: currently Behind the scenes and the Footer | **Max two per page**, never adjacent |
+| **Photograph** | Full-bleed image plus a flat `bg-ink/75` or `bg-ink-pure/30` veil (Hero; `/45` on phones, where the headline sits on the photo) | Image must carry the atmosphere; no gradients |
 
 ### Typography
 
@@ -54,13 +54,14 @@ Always use the `type-*` utilities. They set family, size, line-height, tracking 
 | `type-subheading` | Inter 300 | 20px | Lead paragraphs, wordmark in nav |
 | `type-body` | Inter 400 | 16px / 1.64 | Body copy (also the `body` default) |
 | `type-caption` | Inter 300 | 14px / 1.8 | Supporting copy, nav links, buttons, captions |
-| `type-meta` | JetBrains Mono 400 | 13px | Eyebrows, pills, counters, dates, credits |
+| `type-meta` | JetBrains Mono 400 | 13px | Pills, language switch |
 
 Rules:
 - **Serif only at `type-display`, `type-title` or `type-quote`.** Never set serif at body or UI sizes.
 - **Emphasis = one italic `<em>` word or phrase per headline**, in the same weight. Never mix bold and regular, and never use `font-bold` or `font-semibold`.
 - **Sans never exceeds 400.** Nav, headings and links sit at 300.
 - **Mono is metadata only**: never body copy or navigation labels.
+- **No section numbers and no eyebrow labels.** A section opens with its title, or with its photos.
 - Write headlines as flowing sentences. Avoid manual `<br />` line breaks; let the column width set the rag.
 
 ### Space & layout
@@ -92,19 +93,13 @@ const titleId = useId();
 ```
 Applies the surface tone, `py-section` and `container-page`. Pass the title's `useId()` as `labelledBy` so the section is a named region. Use `as="footer"` for the footer. A full-bleed photo section (see `Testimonials.tsx`) uses a plain `<section className="relative bg-ink py-section" aria-labelledby={titleId}>` plus `container-page`. Sections sit inside `<main id="main">` in `page.tsx`, after the `SkipLink` and `SiteHeader`; the footer stays outside `main`.
 
-### `SectionLabel` — eyebrow above a title
-```tsx
-<SectionLabel index={2} tone="ink">Our Work</SectionLabel>   // → (02) Our Work
-```
-Mono metadata, no box. Number the sections in page order. The `(01)` index is `aria-hidden`. When a section has no `type-title`, promote the eyebrow to its heading with `as="h2" id={titleId}` (see `About.tsx`).
-
 ### `Button` — text-with-arrow by default
 ```tsx
 <Button href="#contact-us">Let's capture it</Button>                        // link  (default)
 <Button href="#contact-us" variant="outline">Let's capture it</Button>      // hairline box
-<Button href={wa} variant="solid" icon={<WhatsAppIcon />}>Book a Session</Button> // sticky ONLY
+<Button href={wa} variant="solid" icon={<WhatsAppIcon />}>Book a Session</Button> // booking ONLY, via BookingButton
 ```
-`tone="ink"` goes on ink or photo backgrounds. `link` gets an underline that draws in and a 4px arrow nudge. `outline` inverts on hover. **`solid` is reserved for the floating booking CTA**; don't use it anywhere else.
+`tone="ink"` goes on ink or photo backgrounds. `link` gets an underline that draws in and a 4px arrow nudge. `outline` inverts on hover. **`solid` is reserved for booking on WhatsApp.** Use `<BookingButton settings={settings} placement="…" />`, which builds the link and the prefilled message. Booking buttons never scroll to another section.
 
 ### `Pill` — tags and filters (the only rounded element)
 ```tsx
@@ -119,7 +114,7 @@ Mono metadata, no box. Number the sections in page order. The `(01)` index is `a
 
 ### `Headline` — CMS headline with its one italic accent
 ```tsx
-<h2 className="type-title mt-6"><Headline value={header?.title} /></h2>
+<h2 className="type-title"><Headline value={header?.title} /></h2>
 ```
 Renders a Sanity headline field inline (the caller owns the element and the `type-*` class). The Studio only allows one paragraph with italic as the only mark, so editors cannot add bold, colour or a second accent.
 
@@ -136,10 +131,10 @@ Renders a Sanity headline field inline (the caller owns the element and the `typ
 Plain `type-meta` text on ink or photo surfaces: active locale in `paper`, the other at `/60`. No dropdown, flags, pill or box. Appears in the desktop nav, the mobile menu and the footer. Indonesian runs longer than English, so check headlines and the nav in both languages.
 
 ### Recurring patterns
-- **Section header row:** eyebrow plus `type-title` on the left; a short `type-caption` blurb plus a `Button` link on the right, aligned to the bottom. A `Divider` follows. See `RecentFeed.tsx`.
-- **Ruled columns:** equal columns separated by vertical hairlines, with no card chrome. See `About.tsx` (stats) and `Testimonials.tsx` (quotes).
-- **Catalog grid:** images at 0 radius and no overlay, with the caption **below** (`type-caption` title plus `type-meta` number). See `RecentFeed.tsx`.
-- **Hairline list:** rows ruled by `border-t` with a mono index, a title and mono meta. See the hero credits.
+- **Section header row:** `type-title` on the left; a button on the right if needed, aligned to the bottom.
+- **Ruled columns:** equal columns separated by vertical hairlines, with no card chrome. See `Testimonials.tsx` (quotes).
+- **Photo strip:** equal-height photos scrolling sideways on ink. See `BehindTheScenes.tsx`.
+- **Photo columns:** CSS columns with every photo in its own proportions, 0 radius, no overlay, title or number. See `Gallery.tsx`.
 
 ---
 
@@ -161,12 +156,10 @@ One easing and a few durations. Motion should feel like a page settling, never l
 |---|---|
 | **Scroll reveal** (fade + 24px rise) | Add `reveal` to elements inside a section whose root gets `ref` from `useReveal()`. The hidden state only applies under `html.js`, so content stays visible without JS. Below the fold only: don't use `reveal` on hero/LCP content, which must be visible on the first frame |
 | **Stagger** | `style={{ "--i": n } as React.CSSProperties}` on `.reveal` / `.anim-*` elements |
-| **Hero load** | `anim-fade` (background media, nav, credits — never the LCP element), `anim-rise` (headline), `anim-person` (cutouts). The headline and cutouts rise without fading so the LCP paints on the first frame (#21). Never add opacity to `rise` / `person-rise` |
+| **Hero load** | `anim-fade` (nav — never the LCP element), `anim-rise` (headline). The hero photo has no animation and the headline rises without fading, so the LCP paints on the first frame (#21). Never add opacity to `rise` |
 | **Underline reveal** | `link-underline` on any text link (built into `Button`) |
 | **Arrow nudge** | Built into `Button` |
 | **Slow image zoom** (1.03) | `media-zoom` on an `<Image>` inside a `group` |
-| **Count-up** | Stats only, see `About.tsx` |
-| **Scroll hint drift** | `scroll-indicator`, hero only |
 
 ### Banned
 Hover lift (`-translate-y`), shadows on hover, scale-pop, infinite floating loops, parallax, spring/bounce easing, grayscale-to-color reveals, and any animation library.
@@ -178,7 +171,8 @@ All motion must collapse under `prefers-reduced-motion`. The global block in `gl
 ## 5. Do / Don't
 
 **Do**
-- Start every section with `Section` → `SectionLabel` → `type-title`.
+- Start every section with `Section` → `type-title`.
+- Put photographs before words. If a section has no photo and no booking detail, question whether it should exist.
 - Let photographs bleed edge to edge or sit in a flat grid, and let them carry the color.
 - Separate content with 1px hairlines.
 - Use `Button` links with `→` for calls to action.
@@ -200,27 +194,33 @@ Copy lives in Sanity, not in components. A new section needs: a schema (in `stud
 ```tsx
 "use client";
 
-import Button from "@/components/ui/Button";
+import BookingButton from "@/components/ui/BookingButton";
+import { useId } from "react";
 import Divider from "@/components/ui/Divider";
 import Headline from "@/components/ui/Headline";
 import Section from "@/components/ui/Section";
-import SectionLabel from "@/components/ui/SectionLabel";
 import { useReveal } from "@/hooks/useScrollAnimation";
-import type { ServicesContent } from "@/sanity/content";
+import type { ServicesContent, Settings } from "@/sanity/content";
 
-export default function Services({ services }: { services: ServicesContent | null }) {
+export default function Services({
+  services,
+  settings,
+}: {
+  services: ServicesContent | null;
+  settings: Settings | null;
+}) {
   const { ref } = useReveal();
+  const titleId = useId();
 
   return (
-    <Section id="services" ref={ref}>
+    <Section id="services" ref={ref} labelledBy={titleId}>
       <div className="reveal flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div className="md:w-1/2">
-          <SectionLabel index={6}>{services?.eyebrow}</SectionLabel>
-          <h2 className="type-title mt-6">
+          <h2 id={titleId} className="type-title">
             <Headline value={services?.title} />
           </h2>
         </div>
-        <Button href="#contact-us">{services?.ctaLabel}</Button>
+        <BookingButton settings={settings} placement="services" />
       </div>
 
       <Divider className="mt-12" />
@@ -229,7 +229,6 @@ export default function Services({ services }: { services: ServicesContent | nul
         {services?.items?.map((s, i) => (
           <li key={s._key} className="reveal flex items-baseline gap-6 border-b border-ink py-6"
               style={{ "--i": i + 1 } as React.CSSProperties}>
-            <span className="type-meta text-graphite">{String(i + 1).padStart(2, "0")}</span>
             <span className="type-heading flex-1">{s.name}</span>
             <span className="type-caption max-w-xs text-graphite">{s.description}</span>
           </li>

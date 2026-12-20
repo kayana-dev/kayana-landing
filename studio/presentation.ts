@@ -14,7 +14,7 @@ export const resolve: PresentationPluginOptions['resolve'] = {
     {route: '/en', filter: `_type == "hero" && _id == "hero"`},
   ]),
   locations: Object.fromEntries(
-    ['siteSettings', 'hero', 'about', 'home', 'project', 'category', 'testimonial'].map((type) => [
+    ['siteSettings', 'hero', 'home', 'project', 'category', 'testimonial'].map((type) => [
       type,
       defineLocations({locations: home}),
     ]),

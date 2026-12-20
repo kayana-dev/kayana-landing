@@ -11,16 +11,33 @@ export const hero = defineType({
     ...localized(
       defineHeadline({name: 'headline', title: 'Headline', max: 60}),
     ),
+    ...localized(
+      defineField({
+        name: 'subline',
+        title: 'Line under the headline',
+        type: 'string',
+        description: 'What you offer and where, e.g. Graduation photography in Bali.',
+        validation: (rule) => rule.max(60),
+      }),
+    ),
+    defineImage({
+      name: 'photo',
+      title: 'Photo',
+      description:
+        'Fills the whole screen. Pick a portrait photo, at least 3000 px wide, with the person low on the right and calm, dark space on the left for the headline. Set the hotspot on the person: it decides what stays visible on computers and phones.',
+    }),
+    // `hidden` fields are no longer shown on the site; they are kept so existing content isn't lost
     defineImage({
       name: 'background',
       title: 'Background photo',
-      description: 'Full-bleed, black and white. Sits behind the people cutouts.',
       decorative: true,
+      hidden: true,
     }),
     defineField({
       name: 'cutouts',
       title: 'People cutouts',
       type: 'array',
+      hidden: true,
       description:
         'Exactly three transparent PNGs, in order: left, middle (largest, drawn behind), right.',
       of: [
@@ -41,13 +58,13 @@ export const hero = defineType({
           },
         }),
       ],
-      validation: (rule) => rule.required().length(3),
+      validation: (rule) => rule.length(3),
     }),
     defineField({
       name: 'credits',
       title: 'Photo credits',
       type: 'array',
-      description: 'The small numbered rows under the headline (desktop only).',
+      hidden: true,
       of: [
         defineArrayMember({
           type: 'object',

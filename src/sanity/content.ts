@@ -5,17 +5,17 @@ import type { HOME_PAGE_QUERY_RESULT } from "./types";
 export type PageData = HOME_PAGE_QUERY_RESULT;
 export type Settings = NonNullable<PageData["settings"]>;
 export type HeroContent = NonNullable<PageData["hero"]>;
-export type AboutContent = NonNullable<PageData["about"]>;
 export type HomeContent = NonNullable<PageData["home"]>;
 export type ProjectsHeader = NonNullable<HomeContent["projects"]>;
+/** A title plus photos: the story and behind the scenes. */
+export type PhotoSection = NonNullable<HomeContent["story"]>;
 export type TestimonialsHeader = NonNullable<HomeContent["testimonials"]>;
-export type CtaBlockContent = NonNullable<HomeContent["ctaPrimary"]>;
 export type ContactHeader = NonNullable<HomeContent["contact"]>;
 export type Project = PageData["projects"][number];
 export type Testimonial = PageData["testimonials"][number];
 
 export type HeadlineValue = NonNullable<HeroContent["headline"]>;
-export type SanityImageValue = NonNullable<HeroContent["background"]>;
+export type SanityImageValue = NonNullable<HeroContent["photo"]>;
 
 /** `message` is prefilled in the chat; the visitor completes it before sending. */
 export function whatsappHref(settings: Settings | null, message: string) {

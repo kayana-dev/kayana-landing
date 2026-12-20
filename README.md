@@ -77,10 +77,9 @@ Links declare events in markup with `analyticsAttrs(name, props)` from `src/lib/
 
 | Event | Props | Where |
 | --- | --- | --- |
-| `book_session_click` | `placement: "nav" \| "sticky"` | Desktop nav button, sticky booking button |
-| `contact_click` | `channel: "whatsapp" \| "email" \| "instagram"` | Footer contact links |
-| `project_filter` | `category` | Project filter pills, on a filter change only (not "All", not the active pill) |
-| `explore_more_click` | none | "Explore more" link in Projects |
+| `book_session_click` | `placement: "hero" \| "sticky" \| "footer"` | Hero button, sticky button between them, footer button |
+| `contact_click` | `channel: "whatsapp" \| "instagram"` | Footer contact links |
+| `explore_more_click` | none | "Explore more" link under the gallery |
 | `locale_switch` | `locale` | `ID / EN` switch, only when changing language |
 
 **Conversions** = `book_session_click` + `contact_click` with `channel: "whatsapp"`, divided by visitors.

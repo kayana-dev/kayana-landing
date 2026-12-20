@@ -77,7 +77,6 @@
   /* Motion — one easing, four durations (see DESIGN.md › Motion) */
   --ease-*: initial;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-drift: cubic-bezier(0.45, 0, 0.55, 1);
   --default-transition-duration: 400ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -205,8 +204,8 @@
 
 /* ─── Page-load choreography (hero only) ──────────────────────────────────── */
 
-/* LCP elements must be visible on the first frame: `rise` (headline) and
- * `person-rise` (cutouts) are transform-only, rise with no fade (see #21). */
+/* LCP elements must be visible on the first frame, so `rise` (headline) is
+ * transform-only, with no fade (see #21). */
 
 @keyframes rise {
   from { transform: translateY(24px); }
@@ -218,22 +217,6 @@
   to   { opacity: 1; }
 }
 
-@keyframes person-rise {
-  from { transform: translateY(90px); }
-  to   { transform: translateY(0); }
-}
-
-@keyframes scroll-drift {
-  0%, 100% {
-    opacity: 0.4;
-    transform: translateY(0);
-  }
-  50% {
-    opacity: 0.85;
-    transform: translateY(7px);
-  }
-}
-
 .anim-fade {
   animation: fade var(--duration-slow) var(--ease-editorial) both;
 }
@@ -242,19 +225,10 @@
   animation: rise var(--duration-reveal) var(--ease-editorial) both;
 }
 
-.anim-person {
-  animation: person-rise 900ms var(--ease-editorial) both;
-}
-
 /* Stagger any load animation with style={{ "--i": n }} */
 .anim-fade,
-.anim-rise,
-.anim-person {
+.anim-rise {
   animation-delay: calc(var(--i, 0) * var(--stagger-step) + 100ms);
-}
-
-.scroll-indicator {
-  animation: scroll-drift 2.4s var(--ease-drift) infinite 1.8s;
 }
 
 /* ─── Scroll reveal ───────────────────────────────────────────────────────── */
@@ -333,9 +307,7 @@
   }
 
   .anim-fade,
-  .anim-rise,
-  .anim-person,
-  .scroll-indicator {
+  .anim-rise {
     animation: none !important;
   }
 

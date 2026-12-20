@@ -3,10 +3,9 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
-import Button, { WhatsAppIcon } from "@/components/ui/Button";
-import { analyticsAttrs } from "@/lib/analytics";
+import BookingButton from "@/components/ui/BookingButton";
 import { NAV_LINKS } from "@/lib/navigation";
-import { whatsappHref, type Settings } from "@/sanity/content";
+import type { Settings } from "@/sanity/content";
 
 const MOBILE_MENU_ID = "mobile-menu";
 
@@ -41,10 +40,18 @@ function MenuIcon({ open }: { open: boolean }) {
  * sticky booking CTA. Unpositioned on purpose — a z-index here would create a
  * stacking context and trap the fixed menu (z-30) and sticky CTA (z-50) beneath it.
  */
-export default function SiteHeader({ settings }: { settings: Settings | null }) {
+export default function SiteHeader({
+  settings,
+  hasGallery,
+  hasTestimonials,
+}: {
+  settings: Settings | null;
+  hasGallery: boolean;
+  hasTestimonials: boolean;
+}) {
+  const shown = { projects: hasGallery, testimonials: hasTestimonials, contact: true };
+  const links = NAV_LINKS.filter((link) => shown[link.key]);
   const t = useTranslations("Nav");
-  const tBooking = useTranslations("Booking");
-  const bookingHref = whatsappHref(settings, tBooking("whatsappMessage"));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [stickyCta, setStickyCta] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -57,14 +64,25 @@ export default function SiteHeader({ settings }: { settings: Settings | null }) 
     if (returnFocus) toggleRef.current?.focus();
   };
 
-  // Sticky CTA scroll trigger
+  // The hero and the footer have their own booking button, so the sticky one only shows between them
   useEffect(() => {
-    const onScroll = () => {
-      setStickyCta(window.scrollY > 80);
-    };
+    const covered = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) covered.add(target);
+          else covered.delete(target);
+        }
+        setStickyCta(covered.size === 0);
+      },
+      { rootMargin: "-15% 0px" },
+    );
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    for (const id of ["home", "contact-us"]) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
   }, []);
 
   // Lock body scroll when mobile menu is open
@@ -135,7 +153,7 @@ export default function SiteHeader({ settings }: { settings: Settings | null }) 
 
         {/* Desktop: center nav links */}
         <div className="hidden items-center lg:flex">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -146,29 +164,7 @@ export default function SiteHeader({ settings }: { settings: Settings | null }) 
           ))}
         </div>
 
-        {/* Desktop: Book a Session — hands off to the sticky on scroll */}
-        <div className="hidden items-center gap-6 lg:flex">
-          <LocaleSwitcher />
-          {bookingHref && (
-            <div
-              className={`transition-all duration-400 ${
-                stickyCta ? "pointer-events-none invisible opacity-0" : "opacity-100"
-              }`}
-            >
-              <Button
-                href={bookingHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outline"
-                tone="ink"
-                icon={<WhatsAppIcon />}
-                analytics={analyticsAttrs("book_session_click", { placement: "nav" })}
-              >
-                {settings?.bookingLabel}
-              </Button>
-            </div>
-          )}
-        </div>
+        <LocaleSwitcher className="hidden lg:flex" />
 
         {/* Mobile: menu toggle */}
         <button
@@ -183,27 +179,14 @@ export default function SiteHeader({ settings }: { settings: Settings | null }) 
         </button>
       </nav>
 
-      {/* ── Sticky booking CTA — desktop after scroll, always on mobile ── */}
-      {bookingHref && (
-        <div
-          className={`fixed right-6 bottom-6 z-50 transition-all duration-400 md:right-8 md:bottom-8 ${
-            stickyCta
-              ? "opacity-100 lg:translate-y-0"
-              : "opacity-100 lg:pointer-events-none lg:invisible lg:translate-y-3 lg:opacity-0"
-          }`}
-        >
-          <Button
-            href={bookingHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="solid"
-            icon={<WhatsAppIcon />}
-            analytics={analyticsAttrs("book_session_click", { placement: "sticky" })}
-          >
-            {settings?.bookingLabel}
-          </Button>
-        </div>
-      )}
+      {/* ── Sticky booking CTA ── */}
+      <div
+        className={`fixed right-6 bottom-6 z-50 transition-all duration-400 md:right-8 md:bottom-8 ${
+          stickyCta ? "opacity-100" : "pointer-events-none invisible translate-y-3 opacity-0"
+        }`}
+      >
+        <BookingButton settings={settings} placement="sticky" />
+      </div>
 
       {/* ── Mobile Menu Overlay — inert while closed so hidden links are never focusable ── */}
       <div
@@ -243,7 +226,7 @@ export default function SiteHeader({ settings }: { settings: Settings | null }) 
 
           {/* Nav links */}
           <div className="flex flex-col px-6 py-8">
-            {NAV_LINKS.map((link, i) => (
+            {links.map((link, i) => (
               <a
                 key={link.href}
                 ref={i === 0 ? firstLinkRef : undefined}
