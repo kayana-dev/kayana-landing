@@ -7,6 +7,7 @@ import type { Messages } from "next-intl";
  */
 export const NAV_LINKS = [
   { key: "projects", href: "#projects" },
+  { key: "albums", href: "#albums" },
   { key: "testimonials", href: "#testimonials" },
   { key: "contact", href: "#contact-us" },
 ] as const satisfies readonly { key: keyof Messages["Nav"]; href: string }[];

@@ -7,6 +7,8 @@ import Hero from "@/components/Hero";
 import Gallery from "@/components/Gallery";
 import Story from "@/components/Story";
 import BehindTheScenes from "@/components/BehindTheScenes";
+import Selection from "@/components/Selection";
+import Albums from "@/components/Albums";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import { languageAlternates, LOCALES, localePath } from "@/i18n/locales";
@@ -19,6 +21,9 @@ const MIN_GALLERY_PHOTOS = 6;
 
 /** The story grid is built for exactly this many. */
 const STORY_PHOTOS = 4;
+
+/** The selection demo is a 3 × 2 grid. */
+const SELECTION_PHOTOS = 6;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -71,7 +76,9 @@ export default async function Home() {
   // A section without enough content stays off the page
   const hasGallery = projects.length >= MIN_GALLERY_PHOTOS;
   const hasTestimonials = testimonials.length > 0;
-  const { story, behindTheScenes } = home ?? {};
+  const { story, behindTheScenes, selection, albums } = home ?? {};
+  const hasSelection = selection?.photos?.length === SELECTION_PHOTOS;
+  const hasAlbums = !!albums?.items?.length;
 
   return (
     <>
@@ -81,12 +88,15 @@ export default async function Home() {
         settings={settings}
         hasGallery={hasGallery}
         hasTestimonials={hasTestimonials}
+        hasAlbums={hasAlbums}
       />
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero hero={hero} settings={settings} />
         {hasGallery && <Gallery header={home?.projects ?? null} projects={projects} />}
         {story?.photos?.length === STORY_PHOTOS && <Story story={story} />}
         {!!behindTheScenes?.photos?.length && <BehindTheScenes section={behindTheScenes} />}
+        {hasSelection && selection && <Selection section={selection} />}
+        {hasAlbums && albums && <Albums section={albums} settings={settings} />}
         {hasTestimonials && (
           <Testimonials header={home?.testimonials ?? null} testimonials={testimonials} />
         )}

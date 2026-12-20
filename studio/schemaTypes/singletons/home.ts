@@ -11,8 +11,33 @@ const eyebrow = defineField({
   validation: (rule) => rule.required().max(24),
 })
 
+/** A headline that may stay empty while its section is off the site. */
+const optionalTitle = (max: number) =>
+  localized({
+    ...defineHeadline({name: 'title', title: 'Title', max}),
+    validation: (rule: any) => rule.max(1),
+  } as FieldDefinition)
+
+/** A short translatable paragraph under a section title. */
+const body = (max: number) =>
+  localized(
+    defineField({
+      name: 'body',
+      title: 'Text',
+      type: 'text',
+      rows: 3,
+      validation: (rule) => rule.max(max),
+    }),
+  )
+
 /** A title plus a list of photos. Optional: the section stays off the site until it has photos. */
-const photoSection = (name: string, title: string, description: string, max: number) =>
+const photoSection = (
+  name: string,
+  title: string,
+  description: string,
+  max: number,
+  extraFields: FieldDefinition[] = [],
+) =>
   defineField({
     name,
     title,
@@ -20,10 +45,8 @@ const photoSection = (name: string, title: string, description: string, max: num
     group: name,
     options: {collapsible: false},
     fields: [
-      ...localized({
-        ...defineHeadline({name: 'title', title: 'Title', max: 60}),
-        validation: (rule: any) => rule.max(1),
-      } as FieldDefinition),
+      ...optionalTitle(60),
+      ...extraFields,
       defineField({
         name: 'photos',
         title: 'Photos',
@@ -60,6 +83,8 @@ export const home = defineType({
     {name: 'projects', title: 'Our work', default: true},
     {name: 'story', title: 'One session'},
     {name: 'behindTheScenes', title: 'Behind the scenes'},
+    {name: 'selection', title: 'Photo selection'},
+    {name: 'albums', title: 'Albums'},
     {name: 'testimonials', title: 'Testimonials'},
     {name: 'contact', title: 'Contact'},
   ],
@@ -121,6 +146,71 @@ export const home = defineType({
       'The team at work. 5 to 8 photos, landscape and portrait mixed.',
       12,
     ),
+    photoSection(
+      'selection',
+      'Photo selection',
+      'Shown with a "Coming soon" tag: an animated demo of a client picking photos and sending them to the admin. Exactly six photos, ideally from one session; their file names appear in the demo. The section stays off the site until it has six.',
+      6,
+      body(220),
+    ),
+    defineField({
+      name: 'albums',
+      title: 'Albums',
+      type: 'object',
+      group: 'albums',
+      options: {collapsible: false},
+      description: 'Printed albums clients can order. The section stays off the site until it has an album.',
+      fields: [
+        ...optionalTitle(60),
+        ...body(240),
+        defineField({
+          name: 'size',
+          title: 'Album size (cm)',
+          type: 'number',
+          description: 'Albums are square; this is the length of one side.',
+          initialValue: 25,
+          validation: (rule) => rule.integer().min(10).max(60),
+        }),
+        ...localized(
+          defineField({
+            name: 'ctaLabel',
+            title: 'Order link label',
+            type: 'string',
+            description: 'Opens WhatsApp with an album order message. Leave empty to hide the link.',
+            validation: (rule) => rule.max(30),
+          }),
+        ),
+        ...localized(
+          defineField({
+            name: 'makerNote',
+            title: 'Coming soon note',
+            type: 'string',
+            description: 'Shown after a "Coming soon" tag, e.g. about designing an album online. Leave empty to hide.',
+            validation: (rule) => rule.max(90),
+          }),
+        ),
+        defineField({
+          name: 'items',
+          title: 'Albums',
+          type: 'array',
+          description: '2 to 4 albums, each a cover and one open spread. Photos are cropped square around the hotspot.',
+          of: [
+            defineArrayMember({
+              name: 'album',
+              title: 'Album',
+              type: 'object',
+              fields: [
+                defineImage({name: 'cover', title: 'Cover'}),
+                defineImage({name: 'left', title: 'Left page'}),
+                defineImage({name: 'right', title: 'Right page'}),
+              ],
+              preview: {select: {media: 'cover', title: 'cover.alt'}},
+            }),
+          ],
+          validation: (rule) => rule.max(4),
+        }),
+      ],
+    }),
     defineField({
       name: 'testimonials',
       title: 'Testimonials',
