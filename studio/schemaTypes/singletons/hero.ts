@@ -11,6 +11,15 @@ export const hero = defineType({
     ...localized(
       defineHeadline({name: 'headline', title: 'Headline', max: 60}),
     ),
+    ...localized(
+      defineField({
+        name: 'subline',
+        title: 'Line under the headline',
+        type: 'string',
+        description: 'What you offer and where, e.g. Graduation photography in Bali.',
+        validation: (rule) => rule.max(60),
+      }),
+    ),
     defineImage({
       name: 'background',
       title: 'Background photo',
@@ -47,7 +56,8 @@ export const hero = defineType({
       name: 'credits',
       title: 'Photo credits',
       type: 'array',
-      description: 'The small numbered rows under the headline (desktop only).',
+      // No longer shown on the site; kept so existing content isn't lost
+      hidden: true,
       of: [
         defineArrayMember({
           type: 'object',

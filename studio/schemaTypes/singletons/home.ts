@@ -2,8 +2,10 @@ import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {defineField, defineType} from 'sanity'
 import {defineHeadline, defineImage, localized} from '../helpers'
 
+// `hidden` fields are no longer shown on the site; they are kept so existing content isn't lost
 const eyebrow = defineField({
   name: 'eyebrow',
+  hidden: true,
   title: 'Section label',
   type: 'string',
   validation: (rule) => rule.required().max(24),
@@ -16,9 +18,7 @@ export const home = defineType({
   icon: DocumentTextIcon,
   groups: [
     {name: 'projects', title: 'Our work', default: true},
-    {name: 'ctaPrimary', title: 'Why us'},
     {name: 'testimonials', title: 'Testimonials'},
-    {name: 'ctaClosing', title: 'One last thing'},
     {name: 'contact', title: 'Contact'},
   ],
   fields: [
@@ -37,6 +37,7 @@ export const home = defineType({
         ...localized(
           defineField({
             name: 'blurb',
+            hidden: true,
             type: 'text',
             rows: 3,
             validation: (rule) => rule.required().max(200),
@@ -63,7 +64,7 @@ export const home = defineType({
       name: 'ctaPrimary',
       title: 'Why us',
       type: 'ctaBlock',
-      group: 'ctaPrimary',
+      hidden: true,
       options: {collapsible: false},
     }),
     defineField({
@@ -81,6 +82,7 @@ export const home = defineType({
         ...localized(
           defineField({
             name: 'blurb',
+            hidden: true,
             type: 'string',
             validation: (rule) => rule.required().max(80),
           }),
@@ -88,8 +90,8 @@ export const home = defineType({
         defineImage({
           name: 'background',
           title: 'Background photo',
-          description: 'Shown in black and white behind a dark veil.',
           decorative: true,
+          hidden: true,
         }),
       ],
     }),
@@ -97,7 +99,7 @@ export const home = defineType({
       name: 'ctaClosing',
       title: 'One last thing',
       type: 'ctaBlock',
-      group: 'ctaClosing',
+      hidden: true,
       options: {collapsible: false},
     }),
     defineField({

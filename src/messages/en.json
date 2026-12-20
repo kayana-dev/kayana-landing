@@ -1,20 +1,14 @@
 {
   "Nav": {
-    "home": "Home",
-    "about": "About Us",
     "projects": "Projects",
     "testimonials": "Testimonials",
     "contact": "Contact Us",
     "primary": "Primary",
-    "footer": "Footer",
     "language": "Language",
     "skipToContent": "Skip to content",
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
-  },
-  "Hero": {
-    "scroll": "Scroll"
   },
   "Projects": {
     "all": "All"
@@ -26,13 +20,10 @@
     "whatsappMessage": "Hi Kayana Moment, I'd like to book a graduation session.\n\nName: \nCampus: \nGraduation date: "
   },
   "Footer": {
-    "rights": "©{year} {siteName}. All rights reserved.",
-    "privacy": "Anonymous, cookieless visit statistics (Vercel). No personal data is stored.",
-    "privacyQuestions": "Questions: {email}"
+    "rights": "© {year} {siteName}"
   },
   "NotFound": {
     "metaTitle": "Page not found",
-    "label": "Error 404",
     "title": "This page has drifted <em>out of frame</em>.",
     "body": "The link may be old, or the page may have moved. Everything we capture lives on the home page.",
     "back": "Back to home"

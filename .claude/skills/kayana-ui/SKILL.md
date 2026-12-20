@@ -10,11 +10,11 @@ The Kayana site has a strict design system. Off-system styling breaks the brand 
 ## Before writing code
 
 1. Read `DESIGN.md` in full. It is the single source of truth.
-2. Skim one existing section closest to what you're building (for example `src/components/RecentFeed.tsx` for header + grid, or `Testimonials.tsx` for a photo-backed section) and match its structure.
+2. Skim one existing section closest to what you're building (for example `src/components/Gallery.tsx` for header + grid, or `Testimonials.tsx` for a photo-backed section) and match its structure.
 
 ## While building
 
-- Compose from `src/components/ui/`: `Section`, `SectionLabel`, `Button`, `Pill`, `Divider`, `Headline`, `SanityImage`. Don't re-implement them inline.
+- Compose from `src/components/ui/`: `Section`, `BookingButton`, `Button`, `Pill`, `Divider`, `Headline`, `SanityImage`. Don't re-implement them inline.
 - No hard-coded copy or images: add a Sanity schema + query projection + seed entry and pass content in as props (DESIGN.md › 6). Run `stegaClean()` on any CMS string used in logic (hrefs, comparisons, keys).
 - Both languages: wrap translatable schema fields in `localized()`, select them with `t()`, and add interface strings to both `src/messages/*.json` files (CLAUDE.md › i18n).
 - Set type only through `type-display | type-title | type-quote | type-heading | type-subheading | type-body | type-caption | type-meta`.

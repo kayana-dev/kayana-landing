@@ -23,7 +23,7 @@ export function WhatsAppIcon({ className }: { className?: string }) {
  * variant:
  *   link    — text + → arrow, no box. The default for every CTA.
  *   outline — 1px hairline rectangle, inverts on hover. For a single emphasized action.
- *   solid   — ink fill. RESERVED for the floating "Book a Session" sticky only.
+ *   solid   — filled. RESERVED for booking on WhatsApp: use <BookingButton />.
  *
  * tone: the surface the button sits on.
  *   paper — ink text on white

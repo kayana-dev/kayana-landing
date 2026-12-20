@@ -11,7 +11,8 @@ const DRAFTS: Record<string, string> = {
     'Abadikan momen wisudamu tanpa repot. Fotografi wisuda profesional, potret, dan dokumentasi acara.',
 
   // Hero
-  'We make your Graduation effortlessly captured.': 'Abadikan wisudamu *tanpa repot*.',
+  'We make your graduation effortlessly captured.': 'Abadikan wisudamu *tanpa repot*.',
+  'Graduation photography in Bali': 'Fotografi wisuda di Bali',
   'A Symphony of Toques': 'Simfoni Toga',
   'Last Bell, First Chapter': 'Akhir Kuliah, Awal Cerita',
   'Graduate holding cap': 'Wisudawati memegang topi toga',
@@ -76,13 +77,13 @@ const DRAFTS: Record<string, string> = {
     'Bertahun-tahun lagi, kamu tidak akan mengingat penatnya skripsi atau riuhnya upacara. Kamu akan mengingat rasanya saat semua akhirnya selesai, dan kami pastikan kamu bisa melihatnya kembali.',
   'No commitment. Just a conversation.': 'Tanpa komitmen. Cukup ngobrol dulu.',
   'Contact Us': 'Kontak',
-  'Let’s capture your vision with us.': 'Wujudkan *visimu* bersama kami.',
+  'Book your graduation session.': 'Pesan sesi *wisudamu*.',
 }
 
 /** Fields that have an `_id` twin in the schema (`localized` in schemaTypes/helpers.ts). */
 const FIELDS = new Set([
   'alt', 'blurb', 'body', 'bookingLabel', 'ctaLabel', 'description', 'eyebrow', 'headline',
-  'label', 'note', 'occasion', 'quote', 'quoteEyebrow', 'title',
+  'label', 'note', 'occasion', 'quote', 'quoteEyebrow', 'subline', 'title',
 ])
 
 const isObject = (value: unknown): value is Json =>

@@ -36,11 +36,11 @@ No test framework is configured yet.
 - Never hard-code user-facing text. Interface strings go in **both** `src/messages/id.json` and `en.json` (`useTranslations`); `pnpm lint:i18n` and `tsc` catch gaps.
 - Translatable Sanity fields: wrap with `localized()` in the schema (adds an optional `<field>_id` twin) and select with `t("field")` in `src/sanity/queries.ts`. Queries take a `locale` param.
 - `getLocale()` / `next/root-params` don't work in route handlers, including `opengraph-image.tsx`; use `params` there.
-- Section anchors (`#about-us`) are the same in every locale.
+- Section anchors (`#contact-us`) are the same in every locale.
 
 ## Content (Sanity)
 
-All copy, images, stats, testimonials and contact details live in Sanity (project `ovo94io9`, dataset `production`). Nothing content-like is hard-coded in `src/components/`.
+All copy, images, testimonials and contact details live in Sanity (project `ovo94io9`, dataset `production`). Nothing content-like is hard-coded in `src/components/`.
 
 - `studio/` is a standalone Studio with its own `package.json`; it is excluded from the app's tsconfig and ESLint. Schemas are in `studio/schemaTypes/`; singletons are `siteSettings`, `hero`, `about`, `home`.
 - `src/app/[locale]/page.tsx` runs one query (`HOME_PAGE_QUERY` in `src/sanity/queries.ts`) via `sanityFetch` and passes typed props down. Section components never fetch.
@@ -59,8 +59,8 @@ Non-negotiables:
 3. No shadows, blur/glass, or gradients.
 4. Type through `type-*` utilities only. Serif (Fraunces) only as `type-display` / `type-title` / `type-quote`.
 5. Sans never above weight 400. At most one italic `<em>` accent per headline. No bold.
-6. Every section uses `Section` (paper default; max two `tone="ink"`) and starts with `SectionLabel` → `type-title`.
-7. CTAs are `Button` text links with `→`. `variant="solid"` is reserved for the sticky booking button.
+6. Every section uses `Section` (paper default; max two `tone="ink"`) and starts with its `type-title`. No section numbers or eyebrow labels.
+7. CTAs are `Button` text links with `→`. Booking uses `BookingButton`, which opens WhatsApp.
 8. Motion: `reveal` + `--i` stagger via `useReveal`, `--ease-editorial` only. No lift, float, parallax, or animation libraries. Respect `prefers-reduced-motion`.
 
 ## Fonts
