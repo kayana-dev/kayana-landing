@@ -51,7 +51,7 @@ All copy, images, testimonials and contact details live in Sanity (project `ovo9
 
 ## Design system
 
-**`DESIGN.md` is the single source of truth for all styling, typography and motion. Read it before building or restyling any section, component or page.** Tokens are in `src/app/globals.css`; primitives are in `src/components/ui/` (`Section`, `SectionLabel`, `Button`, `Pill`, `Divider`).
+**`DESIGN.md` is the single source of truth for all styling, typography and motion. Read it before building or restyling any section, component or page.** Tokens are in `src/app/globals.css`; primitives are in `src/components/ui/` (`Section`, `Button`, `Pill`, `Divider`).
 
 Non-negotiables:
 1. Strictly achromatic: only `paper`, `ink`, `ink-pure`, `graphite`, `smoke`, `ash`, with opacity for tints. No brand or accent colors.

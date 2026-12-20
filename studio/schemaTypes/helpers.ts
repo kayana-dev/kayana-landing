@@ -136,6 +136,7 @@ export function defineImage({
         }),
       ),
     ],
-    validation: (rule) => rule.required(),
+    // A hidden field has nowhere to show the error
+    validation: (rule) => (hidden ? rule : rule.required()),
   })
 }

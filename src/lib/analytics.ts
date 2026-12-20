@@ -7,7 +7,6 @@ import { track as vercelTrack } from "@vercel/analytics";
 export type AnalyticsEvents = {
   book_session_click: { placement: "hero" | "sticky" | "footer" };
   contact_click: { channel: "whatsapp" | "instagram" };
-  project_filter: { category: string };
   explore_more_click: Record<string, never>;
   locale_switch: { locale: string };
 };

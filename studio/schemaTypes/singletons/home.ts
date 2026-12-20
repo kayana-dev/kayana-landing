@@ -112,7 +112,7 @@ export const home = defineType({
     photoSection(
       'story',
       'One session',
-      'Exactly four photos of one client, in order: getting ready (landscape), portrait on campus (portrait), with family (portrait), celebrating (landscape).',
+      'Exactly four photos of one client, in order: landscape, portrait, portrait, landscape. Start with the strongest one.',
       4,
     ),
     photoSection(

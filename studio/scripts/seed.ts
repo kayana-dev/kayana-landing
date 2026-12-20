@@ -4,9 +4,9 @@
  * IDs and existing ones are left untouched, so editors' changes are never
  * overwritten. Pass --replace to reset everything to the original copy.
  *
- * Hero images come from studio/seed-assets/ (web-sized copies of the
- * originals); the rest are stock placeholders. Images are uploaded only for
- * the documents being created, so a re-run with nothing missing uploads nothing.
+ * Gallery photos and testimonials are real client content, so they are not
+ * seeded; their sections stay off the site until they are added in the Studio.
+ * Images are uploaded only for the documents being created.
  *
  *   pnpm seed               (from studio/, after `npx sanity login`)
  *   pnpm seed -- --replace
@@ -47,21 +47,9 @@ async function uploadFile(file: string) {
   return asset._id
 }
 
-async function uploadUrl(url: string, filename: string) {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`Download failed: ${url} (${response.status})`)
-  const asset = await client.assets.upload('image', Buffer.from(await response.arrayBuffer()), {
-    filename,
-  })
-  return asset._id
-}
-
 function image(assetId: string, alt?: string) {
   return {_type: 'image', asset: {_type: 'reference', _ref: assetId}, ...(alt ? {alt} : {})}
 }
-
-/** LexoRank-style ranks for the orderable document list. */
-const rank = (i: number) => `0|${String.fromCharCode(105 + i)}00000:`
 
 type Doc = {_id: string; _type: string; [field: string]: unknown}
 
@@ -72,79 +60,7 @@ type Seed = {_id: string; build: () => Promise<Doc>}
 const seed = (document: Doc): Seed => ({_id: document._id, build: async () => document})
 
 async function main() {
-  const categories = ['Ceremony', 'Portrait', 'Candid'].map((title) =>
-    seed({_id: `category-${title.toLowerCase()}`, _type: 'category', title}),
-  )
-  const categoryRef = (title: string) => ({
-    _type: 'reference',
-    _ref: `category-${title.toLowerCase()}`,
-  })
-
-  // The site shipped with stock placeholders here — replace them in the Studio
-  const projects = [
-    {title: 'Golden Hour Ceremonies', category: 'Ceremony', photo: 'graduation1'},
-    {title: 'A Robe’s Serene Silhouette', category: 'Portrait', photo: 'graduation2'},
-    {title: 'Moments Framed in Joy', category: 'Candid', photo: 'graduation3'},
-    {title: 'The Last Bell, First Chapter', category: 'Portrait', photo: 'graduation4'},
-  ].map((project, i): Seed => ({
-    _id: `project-${i + 1}`,
-    build: async () => ({
-      _id: `project-${i + 1}`,
-      _type: 'project',
-      title: project.title,
-      category: categoryRef(project.category),
-      image: image(
-        await uploadUrl(
-          `https://picsum.photos/seed/${project.photo}/1200/1600`,
-          `placeholder-project-${i + 1}.jpg`,
-        ),
-        project.title,
-      ),
-      orderRank: rank(i),
-    }),
-  }))
-
-  const testimonials = [
-    {
-      quote:
-        'Kayana Moment captured everything I didn’t know I needed. The candid shots between the formal ones are my absolute favorites.',
-      name: 'Alya Ramadhani',
-      occasion: 'Universitas Indonesia — Class of 2024',
-    },
-    {
-      quote:
-        'I was nervous in front of the camera but they made it feel completely natural. Every photo tells a real story.',
-      name: 'Bintang Prasetyo',
-      occasion: 'ITB Graduation — Engineering Faculty',
-    },
-    {
-      quote:
-        'The golden hour session was beyond anything I imagined. I still get emotional looking at the photos.',
-      name: 'Sari Kusuma',
-      occasion: 'UGM — Faculty of Medicine, 2023',
-    },
-    {
-      quote:
-        'Professional, warm, and incredibly talented. Our whole family cried when we saw the final gallery.',
-      name: 'Reza & Ibu Hartono',
-      occasion: 'Family Session — Wisuda IPB 2024',
-    },
-    {
-      quote:
-        'Worth every penny. These photos will be on our walls forever. Kayana Moment truly understands the emotion of the day.',
-      name: 'Nadya Fitriani',
-      occasion: 'Universitas Brawijaya — Class of 2024',
-    },
-  ].map((testimonial, i) =>
-    seed({
-      _id: `testimonial-${i + 1}`,
-      _type: 'testimonial',
-      ...testimonial,
-      orderRank: rank(i),
-    }),
-  )
-
-  const singletons: Seed[] = [
+  const seeds: Seed[] = [
     seed({
       _id: 'siteSettings',
       _type: 'siteSettings',
@@ -164,26 +80,12 @@ async function main() {
     {
       _id: 'hero',
       build: async () => {
-        const [background, person1, person2, person3] = await Promise.all(
-          ['hero-bg-bw.jpg', 'hero-person-1.webp', 'hero-person-2.webp', 'hero-person-3.webp'].map(
-            uploadFile,
-          ),
-        )
         return {
           _id: 'hero',
           _type: 'hero',
           headline: headline('We make your graduation ', ['effortlessly'], ' captured.'),
           subline: 'Graduation photography in Bali',
-          background: image(background),
-          cutouts: [
-            {...image(person1, 'Graduate holding cap'), _key: key()},
-            {...image(person3, 'Graduate in red kebaya'), _key: key()},
-            {...image(person2, 'Graduate in black kebaya with sash'), _key: key()},
-          ],
-          credits: [
-            {_key: key(), _type: 'credit', title: 'A Symphony of Toques', meta: 'Canon R5'},
-            {_key: key(), _type: 'credit', title: 'Last Bell, First Chapter', meta: 'IPB University'},
-          ],
+          photo: image(await uploadFile('hero-bg-bw.jpg'), 'Balinese temple gate'),
         }
       },
     },
@@ -232,12 +134,6 @@ async function main() {
           eyebrow: 'What They Say',
           title: headline('Kind ', ['words'], '.'),
           blurb: 'Every session leaves a story. Here are a few.',
-          background: image(
-            await uploadUrl(
-              'https://picsum.photos/seed/gradmoody/2400/1350',
-              'placeholder-testimonials.jpg',
-            ),
-          ),
         },
         ctaClosing: {
           _type: 'ctaBlock',
@@ -255,7 +151,6 @@ async function main() {
     },
   ]
 
-  const seeds = [...singletons, ...categories, ...projects, ...testimonials]
   const replace = process.argv.includes('--replace')
 
   // Build (and upload images for) only the documents that will be written
