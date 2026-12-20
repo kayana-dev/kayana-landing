@@ -14,6 +14,7 @@ export const project = defineType({
       defineField({
         name: 'title',
         type: 'string',
+        description: 'Only to find the photo in this list. Not shown on the site.',
         validation: (rule) => rule.required().max(40),
       }),
     ),
@@ -21,16 +22,17 @@ export const project = defineType({
       name: 'category',
       type: 'reference',
       to: [{type: 'category'}],
-      validation: (rule) => rule.required(),
+      // The gallery has no filters; kept so existing content isn't lost
+      hidden: true,
     }),
     defineImage({
       name: 'image',
       title: 'Photo',
-      description: 'Shown in its own proportions. The gallery appears on the site once there are 6 photos.',
+      description: 'Shown in its own proportions; crop it here to change them. The gallery appears on the site once there are 6 photos.',
     }),
     orderRankField({type: 'project'}),
   ],
   preview: {
-    select: {title: 'title', subtitle: 'category.title', media: 'image'},
+    select: {title: 'title', media: 'image'},
   },
 })

@@ -24,8 +24,7 @@ export const HOME_PAGE_QUERY = defineQuery(`{
   "hero": *[_type == "hero" && _id == "hero"][0]{
     ${t("headline")},
     ${t("subline")},
-    background${image},
-    cutouts[]${image}
+    photo${image}
   },
   "home": *[_type == "home" && _id == "home"][0]{
     projects { ${t("title")}, ${t("ctaLabel")}, ctaHref },
@@ -35,7 +34,7 @@ export const HOME_PAGE_QUERY = defineQuery(`{
     contact { ${t("title")} }
   },
   "projects": *[_type == "project" && defined(image.asset)] | order(orderRank) {
-    _id, ${t("title")}, "category": category->{ ${t("title")} }.title, image${image}
+    _id, image${image}
   },
   "testimonials": *[_type == "testimonial"] | order(orderRank) {
     _id, ${t("quote")}, name, ${t("occasion")}

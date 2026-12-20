@@ -63,7 +63,6 @@ Links declare events in markup with `analyticsAttrs(name, props)` from `src/lib/
 | --- | --- | --- |
 | `book_session_click` | `placement: "hero" \| "sticky" \| "footer"` | Hero button, sticky button between them, footer button |
 | `contact_click` | `channel: "whatsapp" \| "instagram"` | Footer contact links |
-| `project_filter` | `category` | Project filter pills, on a filter change only (not "All", not the active pill) |
 | `explore_more_click` | none | "Explore more" link under the gallery |
 | `locale_switch` | `locale` | `ID / EN` switch, only when changing language |
 

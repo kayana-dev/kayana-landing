@@ -4,20 +4,9 @@ import JsonLd from "@/components/JsonLd";
 import SkipLink from "@/components/ui/SkipLink";
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
-import Gallery, { type GalleryPhoto } from "@/components/Gallery";
+import Gallery from "@/components/Gallery";
 import Story from "@/components/Story";
 import BehindTheScenes from "@/components/BehindTheScenes";
-import Headline from "@/components/ui/Headline";
-import type { PhotoItem } from "@/components/ui/Photo";
-import {
-  DUMMY_GALLERY,
-  DUMMY_STORY,
-  DUMMY_TEAM,
-  DUMMY_TITLES,
-  SHOW_DUMMY_PHOTOS,
-  type DummyPhoto,
-} from "@/lib/dummy-photos";
-import type { SanityImageValue } from "@/sanity/content";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import { languageAlternates, LOCALES, localePath } from "@/i18n/locales";
@@ -28,10 +17,8 @@ import { HOME_PAGE_QUERY, SEO_QUERY } from "@/sanity/queries";
 /** Fewer photos than this look like a placeholder, so the gallery stays off the page. */
 const MIN_GALLERY_PHOTOS = 6;
 
-const realPhotos = (images: (SanityImageValue & { _key: string })[] | null | undefined): PhotoItem[] =>
-  (images ?? []).map((image) => ({ key: image._key, image }));
-const dummyPhotos = (photos: DummyPhoto[]): PhotoItem[] =>
-  photos.map((dummy) => ({ key: dummy.src, dummy }));
+/** The story grid is built for exactly this many. */
+const STORY_PHOTOS = 4;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -81,54 +68,28 @@ export default async function Home() {
     );
   }
 
-  // Real photos win; dummies only stand in for a section that has too few of them
-  const galleryIsReal = projects.length >= MIN_GALLERY_PHOTOS;
-  const storyIsReal = home?.story?.photos?.length === 4;
-  const teamIsReal = !!home?.behindTheScenes?.photos?.length;
-  const hasGallery = galleryIsReal || SHOW_DUMMY_PHOTOS;
-  const galleryPhotos: GalleryPhoto[] = galleryIsReal
-    ? projects.map(({ _id, image, category }) => ({ key: _id, image: image ?? undefined, category }))
-    : DUMMY_GALLERY.map(({ photo, category }) => ({
-        key: photo.src,
-        dummy: photo,
-        category: category[locale],
-      }));
+  // A section without enough content stays off the page
+  const hasGallery = projects.length >= MIN_GALLERY_PHOTOS;
+  const hasTestimonials = testimonials.length > 0;
+  const { story, behindTheScenes } = home ?? {};
 
   return (
     <>
       <JsonLd settings={seo} locale={locale} />
       <SkipLink />
-      <SiteHeader settings={settings} hasGallery={hasGallery} />
+      <SiteHeader
+        settings={settings}
+        hasGallery={hasGallery}
+        hasTestimonials={hasTestimonials}
+      />
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero hero={hero} settings={settings} />
-        {hasGallery && (
-          <Gallery
-            title={
-              galleryIsReal ? <Headline value={home?.projects?.title} /> : DUMMY_TITLES.gallery[locale]
-            }
-            header={home?.projects ?? null}
-            photos={galleryPhotos}
-          />
+        {hasGallery && <Gallery header={home?.projects ?? null} projects={projects} />}
+        {story?.photos?.length === STORY_PHOTOS && <Story story={story} />}
+        {!!behindTheScenes?.photos?.length && <BehindTheScenes section={behindTheScenes} />}
+        {hasTestimonials && (
+          <Testimonials header={home?.testimonials ?? null} testimonials={testimonials} />
         )}
-        {(storyIsReal || SHOW_DUMMY_PHOTOS) && (
-          <Story
-            title={storyIsReal ? <Headline value={home?.story?.title} /> : DUMMY_TITLES.story[locale]}
-            photos={storyIsReal ? realPhotos(home?.story?.photos) : dummyPhotos(DUMMY_STORY)}
-          />
-        )}
-        {(teamIsReal || SHOW_DUMMY_PHOTOS) && (
-          <BehindTheScenes
-            title={
-              teamIsReal ? (
-                <Headline value={home?.behindTheScenes?.title} />
-              ) : (
-                DUMMY_TITLES.team[locale]
-              )
-            }
-            photos={teamIsReal ? realPhotos(home?.behindTheScenes?.photos) : dummyPhotos(DUMMY_TEAM)}
-          />
-        )}
-        <Testimonials header={home?.testimonials ?? null} testimonials={testimonials} />
       </main>
       <Footer header={home?.contact ?? null} settings={settings} />
     </>

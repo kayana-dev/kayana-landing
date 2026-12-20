@@ -64,7 +64,7 @@ export default function SanityImage({
   };
 
   if (fill) {
-    // Photos get a blurred preview while loading; cutouts (below) are transparent and don't
+    // The photo fills its box at once, so show a blurred preview while it loads
     const lqip = image.asset.metadata?.lqip;
     // Without an aspect the CDN doesn't crop to the box, so frame the hotspot in CSS (caller's style wins)
     const objectPosition = aspect ? undefined : hotspotPosition(image);

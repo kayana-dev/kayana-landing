@@ -43,11 +43,14 @@ function MenuIcon({ open }: { open: boolean }) {
 export default function SiteHeader({
   settings,
   hasGallery,
+  hasTestimonials,
 }: {
   settings: Settings | null;
   hasGallery: boolean;
+  hasTestimonials: boolean;
 }) {
-  const links = NAV_LINKS.filter((link) => hasGallery || link.key !== "projects");
+  const shown = { projects: hasGallery, testimonials: hasTestimonials, contact: true };
+  const links = NAV_LINKS.filter((link) => shown[link.key]);
   const t = useTranslations("Nav");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [stickyCta, setStickyCta] = useState(false);

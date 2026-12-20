@@ -39,7 +39,7 @@ On ink or photos, derive tints with opacity: `text-paper/60` (secondary), `text-
 |---|---|---|
 | **Paper** (`tone="paper"`) | Default for every section | — |
 | **Ink** (`tone="ink"`) | Anchor sections for rhythm: currently Behind the scenes and the Footer | **Max two per page**, never adjacent |
-| **Photograph** | Full-bleed image plus a flat `bg-ink/75` or `bg-ink-pure/30` veil (Hero) | Image must carry the atmosphere; no gradients |
+| **Photograph** | Full-bleed image plus a flat `bg-ink/75` or `bg-ink-pure/30` veil (Hero; `/45` on phones, where the headline sits on the photo) | Image must carry the atmosphere; no gradients |
 
 ### Typography
 
@@ -131,9 +131,8 @@ Renders a Sanity headline field inline (the caller owns the element and the `typ
 Plain `type-meta` text on ink or photo surfaces: active locale in `paper`, the other at `/60`. No dropdown, flags, pill or box. Appears in the desktop nav, the mobile menu and the footer. Indonesian runs longer than English, so check headlines and the nav in both languages.
 
 ### Recurring patterns
-- **Section header row:** `type-title` on the left; controls or a button on the right, aligned to the bottom. See `Gallery.tsx`.
+- **Section header row:** `type-title` on the left; a button on the right if needed, aligned to the bottom.
 - **Ruled columns:** equal columns separated by vertical hairlines, with no card chrome. See `Testimonials.tsx` (quotes).
-- **Photo slot:** use `Photo` for gallery-style images. Until real photos exist it shows a labelled dummy on preview builds (`src/lib/dummy-photos.ts`); production never shows dummies.
 - **Photo strip:** equal-height photos scrolling sideways on ink. See `BehindTheScenes.tsx`.
 - **Photo columns:** CSS columns with every photo in its own proportions, 0 radius, no overlay, title or number. See `Gallery.tsx`.
 
@@ -157,7 +156,7 @@ One easing and a few durations. Motion should feel like a page settling, never l
 |---|---|
 | **Scroll reveal** (fade + 24px rise) | Add `reveal` to elements inside a section whose root gets `ref` from `useReveal()`. The hidden state only applies under `html.js`, so content stays visible without JS. Below the fold only: don't use `reveal` on hero/LCP content, which must be visible on the first frame |
 | **Stagger** | `style={{ "--i": n } as React.CSSProperties}` on `.reveal` / `.anim-*` elements |
-| **Hero load** | `anim-fade` (background media, nav — never the LCP element), `anim-rise` (headline), `anim-person` (cutouts). The headline and cutouts rise without fading so the LCP paints on the first frame (#21). Never add opacity to `rise` / `person-rise` |
+| **Hero load** | `anim-fade` (nav — never the LCP element), `anim-rise` (headline). The hero photo has no animation and the headline rises without fading, so the LCP paints on the first frame (#21). Never add opacity to `rise` |
 | **Underline reveal** | `link-underline` on any text link (built into `Button`) |
 | **Arrow nudge** | Built into `Button` |
 | **Slow image zoom** (1.03) | `media-zoom` on an `<Image>` inside a `group` |

@@ -4,7 +4,7 @@ import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { routing } from "@/i18n/routing";
-import { croppedDimensions, urlFor } from "@/sanity/image";
+import { urlFor } from "@/sanity/image";
 import { sanityFetch } from "@/sanity/live";
 import { HOME_PAGE_QUERY } from "@/sanity/queries";
 
@@ -37,19 +37,16 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
   ]);
   const { hero, settings } = data;
 
-  const background = hero?.background?.asset ? hero.background : null;
-  const person = hero?.cutouts?.[1]?.asset ? hero.cutouts[1] : null;
-  const personSize = person && croppedDimensions(person);
-  const personWidth = personSize
-    ? Math.round((size.height * personSize.width) / personSize.height)
-    : 0;
+  const photo = hero?.photo?.asset ? hero.photo : null;
 
   // Flex children can't share a text line, so each word is its own item and wraps
   const words = (hero?.headline?.[0]?.children ?? []).flatMap((span) =>
-    (span.text ?? "")
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((text) => ({ text, italic: span.marks?.includes("em") ?? false })),
+    // Keep each word's trailing space, so punctuation after the italic word stays attached to it
+    (span.text?.match(/\S+\s*/g) ?? []).map((word) => ({
+      text: word.trimEnd(),
+      spaced: /\s$/.test(word),
+      italic: span.marks?.includes("em") ?? false,
+    })),
   );
 
   return new ImageResponse(
@@ -65,25 +62,16 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
           fontFamily: "Fraunces",
         }}
       >
-        {background && (
+        {photo && (
           <img
             alt=""
-            src={urlFor(background).size(size.width, size.height).fit("crop").format("jpg").url()}
+            src={urlFor(photo).size(size.width, size.height).fit("crop").format("jpg").url()}
             width={size.width}
             height={size.height}
             style={{ position: "absolute", top: 0, left: 0 }}
           />
         )}
         <div style={{ position: "absolute", inset: 0, backgroundColor: VEIL }} />
-        {person && personWidth > 0 && (
-          <img
-            alt=""
-            src={urlFor(person).height(size.height).format("png").url()}
-            width={personWidth}
-            height={size.height}
-            style={{ position: "absolute", right: 38, bottom: 0 }}
-          />
-        )}
         <div
           style={{
             display: "flex",
@@ -97,7 +85,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
             {words.map((word, i) => (
               <span
                 key={i}
-                style={{ marginRight: 18, fontStyle: word.italic ? "italic" : "normal" }}
+                style={{ marginRight: word.spaced ? 18 : 0, fontStyle: word.italic ? "italic" : "normal" }}
               >
                 {word.text}
               </span>
