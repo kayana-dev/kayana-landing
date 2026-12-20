@@ -1,13 +1,55 @@
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType, type FieldDefinition} from 'sanity'
 import {defineHeadline, defineImage, localized} from '../helpers'
 
+// `hidden` fields are no longer shown on the site; they are kept so existing content isn't lost
 const eyebrow = defineField({
   name: 'eyebrow',
+  hidden: true,
   title: 'Section label',
   type: 'string',
   validation: (rule) => rule.required().max(24),
 })
+
+/** A title plus a list of photos. Optional: the section stays off the site until it has photos. */
+const photoSection = (name: string, title: string, description: string, max: number) =>
+  defineField({
+    name,
+    title,
+    type: 'object',
+    group: name,
+    options: {collapsible: false},
+    fields: [
+      ...localized({
+        ...defineHeadline({name: 'title', title: 'Title', max: 60}),
+        validation: (rule: any) => rule.max(1),
+      } as FieldDefinition),
+      defineField({
+        name: 'photos',
+        title: 'Photos',
+        type: 'array',
+        description,
+        of: [
+          defineArrayMember({
+            type: 'image',
+            options: {hotspot: true},
+            fields: [
+              ...localized(
+                defineField({
+                  name: 'alt',
+                  title: 'Alt text',
+                  type: 'string',
+                  validation: (rule) => rule.required().max(160),
+                }),
+              ),
+            ],
+            preview: {select: {media: 'asset', title: 'alt'}},
+          }),
+        ],
+        validation: (rule) => rule.max(max),
+      }),
+    ],
+  })
 
 export const home = defineType({
   name: 'home',
@@ -16,9 +58,9 @@ export const home = defineType({
   icon: DocumentTextIcon,
   groups: [
     {name: 'projects', title: 'Our work', default: true},
-    {name: 'ctaPrimary', title: 'Why us'},
+    {name: 'story', title: 'One session'},
+    {name: 'behindTheScenes', title: 'Behind the scenes'},
     {name: 'testimonials', title: 'Testimonials'},
-    {name: 'ctaClosing', title: 'One last thing'},
     {name: 'contact', title: 'Contact'},
   ],
   fields: [
@@ -37,6 +79,7 @@ export const home = defineType({
         ...localized(
           defineField({
             name: 'blurb',
+            hidden: true,
             type: 'text',
             rows: 3,
             validation: (rule) => rule.required().max(200),
@@ -63,9 +106,21 @@ export const home = defineType({
       name: 'ctaPrimary',
       title: 'Why us',
       type: 'ctaBlock',
-      group: 'ctaPrimary',
+      hidden: true,
       options: {collapsible: false},
     }),
+    photoSection(
+      'story',
+      'One session',
+      'Exactly four photos of one client, in order: getting ready (landscape), portrait on campus (portrait), with family (portrait), celebrating (landscape).',
+      4,
+    ),
+    photoSection(
+      'behindTheScenes',
+      'Behind the scenes',
+      'The team at work. 5 to 8 photos, landscape and portrait mixed.',
+      12,
+    ),
     defineField({
       name: 'testimonials',
       title: 'Testimonials',
@@ -81,6 +136,7 @@ export const home = defineType({
         ...localized(
           defineField({
             name: 'blurb',
+            hidden: true,
             type: 'string',
             validation: (rule) => rule.required().max(80),
           }),
@@ -88,8 +144,8 @@ export const home = defineType({
         defineImage({
           name: 'background',
           title: 'Background photo',
-          description: 'Shown in black and white behind a dark veil.',
           decorative: true,
+          hidden: true,
         }),
       ],
     }),
@@ -97,7 +153,7 @@ export const home = defineType({
       name: 'ctaClosing',
       title: 'One last thing',
       type: 'ctaBlock',
-      group: 'ctaClosing',
+      hidden: true,
       options: {collapsible: false},
     }),
     defineField({

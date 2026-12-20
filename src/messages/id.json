@@ -1,23 +1,20 @@
 {
   "Nav": {
-    "home": "Beranda",
-    "about": "Tentang Kami",
     "projects": "Portofolio",
     "testimonials": "Testimoni",
     "contact": "Kontak",
     "primary": "Utama",
-    "footer": "Footer",
     "language": "Bahasa",
     "skipToContent": "Langsung ke konten",
     "menu": "Menu",
     "openMenu": "Buka menu",
     "closeMenu": "Tutup menu"
   },
-  "Hero": {
-    "scroll": "Gulir"
-  },
   "Projects": {
     "all": "Semua"
+  },
+  "BehindTheScenes": {
+    "scroller": "Foto tim saat bekerja"
   },
   "Testimonials": {
     "scroller": "Kutipan testimoni"
@@ -26,13 +23,10 @@
     "whatsappMessage": "Halo Kayana Moment, saya ingin memesan sesi foto wisuda.\n\nNama: \nKampus: \nTanggal wisuda: "
   },
   "Footer": {
-    "rights": "©{year} {siteName}. Hak cipta dilindungi.",
-    "privacy": "Statistik kunjungan anonim tanpa cookie (Vercel). Tidak ada data pribadi yang disimpan.",
-    "privacyQuestions": "Pertanyaan: {email}"
+    "rights": "© {year} {siteName}"
   },
   "NotFound": {
     "metaTitle": "Halaman tidak ditemukan",
-    "label": "Error 404",
     "title": "Halaman ini <em>di luar bingkai</em>.",
     "body": "Tautannya mungkin sudah lama, atau halamannya sudah dipindahkan. Semua karya kami ada di beranda.",
     "back": "Kembali ke beranda"

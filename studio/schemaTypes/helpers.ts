@@ -107,18 +107,21 @@ export function defineImage({
   title,
   description,
   decorative = false,
+  hidden,
 }: {
   name: string
   title: string
   description?: string
   /** Decorative images (backgrounds) get an optional alt. */
   decorative?: boolean
+  hidden?: boolean
 }) {
   return defineField({
     name,
     title,
     type: 'image',
     description,
+    hidden,
     options: {hotspot: true},
     fields: [
       ...localized(

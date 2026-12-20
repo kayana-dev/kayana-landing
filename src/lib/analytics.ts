@@ -5,8 +5,8 @@ import { track as vercelTrack } from "@vercel/analytics";
  * Custom events need a Vercel Pro plan to show in the dashboard (see README › Analytics).
  */
 export type AnalyticsEvents = {
-  book_session_click: { placement: "nav" | "sticky" };
-  contact_click: { channel: "whatsapp" | "email" | "instagram" };
+  book_session_click: { placement: "hero" | "sticky" | "footer" };
+  contact_click: { channel: "whatsapp" | "instagram" };
   project_filter: { category: string };
   explore_more_click: Record<string, never>;
   locale_switch: { locale: string };

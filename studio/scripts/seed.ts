@@ -172,7 +172,8 @@ async function main() {
         return {
           _id: 'hero',
           _type: 'hero',
-          headline: headline('We make your Graduation ', ['effortlessly'], ' captured.'),
+          headline: headline('We make your graduation ', ['effortlessly'], ' captured.'),
+          subline: 'Graduation photography in Bali',
           background: image(background),
           cutouts: [
             {...image(person1, 'Graduate holding cap'), _key: key()},
@@ -248,7 +249,7 @@ async function main() {
         },
         contact: {
           eyebrow: 'Contact Us',
-          title: headline('Let’s capture your ', ['vision'], ' with us.'),
+          title: headline('Book your graduation ', ['session'], '.'),
         },
       }),
     },

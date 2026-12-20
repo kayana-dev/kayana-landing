@@ -26,7 +26,7 @@ export const project = defineType({
     defineImage({
       name: 'image',
       title: 'Photo',
-      description: 'Portrait (3:4). Use the hotspot to keep faces in frame.',
+      description: 'Shown in its own proportions. The gallery appears on the site once there are 6 photos.',
     }),
     orderRankField({type: 'project'}),
   ],
