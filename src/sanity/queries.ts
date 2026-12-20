@@ -30,6 +30,14 @@ export const HOME_PAGE_QUERY = defineQuery(`{
     projects { ${t("title")}, ${t("ctaLabel")}, ctaHref },
     story { ${t("title")}, photos[]{ _key, ...${image} } },
     behindTheScenes { ${t("title")}, photos[]{ _key, ...${image} } },
+    selection {
+      ${t("title")}, ${t("body")},
+      photos[]{ _key, ...${image}, "filename": asset->originalFilename }
+    },
+    albums {
+      ${t("title")}, ${t("body")}, size, ${t("ctaLabel")}, ${t("makerNote")},
+      items[]{ _key, cover${image}, left${image}, right${image} }
+    },
     testimonials { ${t("title")} },
     contact { ${t("title")} }
   },

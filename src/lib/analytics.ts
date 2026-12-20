@@ -8,6 +8,7 @@ export type AnalyticsEvents = {
   book_session_click: { placement: "hero" | "sticky" | "footer" };
   contact_click: { channel: "whatsapp" | "instagram" };
   explore_more_click: Record<string, never>;
+  album_order_click: Record<string, never>;
   locale_switch: { locale: string };
 };
 

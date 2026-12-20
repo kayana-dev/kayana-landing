@@ -1,6 +1,7 @@
 {
   "Nav": {
     "projects": "Projects",
+    "albums": "Albums",
     "testimonials": "Testimonials",
     "contact": "Contact Us",
     "primary": "Primary",
@@ -12,6 +13,34 @@
   },
   "BehindTheScenes": {
     "scroller": "Photos of the team at work"
+  },
+  "ComingSoon": {
+    "label": "Coming soon"
+  },
+  "Selection": {
+    "demoLabel": "Demo: a client picks photos from their gallery and sends the selection to Kayana",
+    "gallery": "Your gallery · {count} photos",
+    "selected": "{count} selected",
+    "select": "Select {name}",
+    "send": "Send selection",
+    "sent": "Sent to Kayana",
+    "admin": "Kayana admin",
+    "justNow": "just now",
+    "waiting": "Waiting for the client’s picks…",
+    "newSelection": "New selection received",
+    "photos": "{count, plural, one {photo} other {photos}}",
+    "tryIt": "Tap the photos to try it yourself.",
+    "pause": "Pause demo",
+    "play": "Play demo",
+    "replay": "Replay demo"
+  },
+  "Albums": {
+    "whatsappMessage": "Hi Kayana Moment, I'd like to order a {size} × {size} cm photo album.\n\nName: \nSession date: ",
+    "length": "{size} cm",
+    "coverCaption": "The album closed: a {size} × {size} cm square album with a photo cover.",
+    "spreadCaption": "The album open: a {size} cm wide spread.",
+    "choose": "Choose an album",
+    "album": "Album {n}"
   },
   "Testimonials": {
     "scroller": "Testimonial quotes"

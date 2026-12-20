@@ -50,6 +50,16 @@ const DRAFTS: Record<string, string> = {
     'Wisuda hanya terjadi sekali. Rasa gugup, tawa, dan bangga di mata orang tuamu adalah detail yang paling cepat hilang. Sesi profesional tidak hanya memberimu foto, tetapi juga jalan untuk kembali merasakan hari itu, seumur hidupmu.',
   'Let’s capture it': 'Ayo abadikan',
 
+  // Photo selection + albums
+  'Pick your favourites, no list needed.': 'Pilih fotomu, *tanpa mencatat*.',
+  'Soon you’ll choose your photos straight from your online gallery. Tap the ones you love and send them to us in one go, with no file numbers to type out.':
+    'Sebentar lagi kamu bisa memilih foto langsung dari galeri online. Ketuk foto favoritmu lalu kirim sekaligus, tanpa perlu mengetik nomor file satu per satu.',
+  'Your day, bound.': 'Harimu, dalam satu *album*.',
+  'Your favourite frames, printed and bound in a square album with your photo on the cover. Order one after your session.':
+    'Foto favoritmu, dicetak dan dijilid dalam album persegi dengan fotomu di sampulnya. Pesan setelah sesi fotomu.',
+  'Order an album': 'Pesan album',
+  'Design your album online yourself, page by page.': 'Susun albummu sendiri secara online, halaman demi halaman.',
+
   // Testimonials
   'What They Say': 'Kata Mereka',
   'Kind words.': 'Kata-kata *hangat*.',
@@ -83,7 +93,7 @@ const DRAFTS: Record<string, string> = {
 /** Fields that have an `_id` twin in the schema (`localized` in schemaTypes/helpers.ts). */
 const FIELDS = new Set([
   'alt', 'blurb', 'body', 'bookingLabel', 'ctaLabel', 'description', 'eyebrow', 'headline',
-  'label', 'note', 'occasion', 'quote', 'quoteEyebrow', 'subline', 'title',
+  'label', 'makerNote', 'note', 'occasion', 'quote', 'quoteEyebrow', 'subline', 'title',
 ])
 
 const isObject = (value: unknown): value is Json =>

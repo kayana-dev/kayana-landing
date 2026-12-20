@@ -44,12 +44,14 @@ export default function SiteHeader({
   settings,
   hasGallery,
   hasTestimonials,
+  hasAlbums,
 }: {
   settings: Settings | null;
   hasGallery: boolean;
   hasTestimonials: boolean;
+  hasAlbums: boolean;
 }) {
-  const shown = { projects: hasGallery, testimonials: hasTestimonials, contact: true };
+  const shown = { projects: hasGallery, albums: hasAlbums, testimonials: hasTestimonials, contact: true };
   const links = NAV_LINKS.filter((link) => shown[link.key]);
   const t = useTranslations("Nav");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

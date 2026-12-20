@@ -9,6 +9,9 @@ export type HomeContent = NonNullable<PageData["home"]>;
 export type ProjectsHeader = NonNullable<HomeContent["projects"]>;
 /** A title plus photos: the story and behind the scenes. */
 export type PhotoSection = NonNullable<HomeContent["story"]>;
+export type SelectionContent = NonNullable<HomeContent["selection"]>;
+export type AlbumsContent = NonNullable<HomeContent["albums"]>;
+export type Album = NonNullable<AlbumsContent["items"]>[number];
 export type TestimonialsHeader = NonNullable<HomeContent["testimonials"]>;
 export type ContactHeader = NonNullable<HomeContent["contact"]>;
 export type Project = PageData["projects"][number];

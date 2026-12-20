@@ -1,6 +1,7 @@
 {
   "Nav": {
     "projects": "Portofolio",
+    "albums": "Album",
     "testimonials": "Testimoni",
     "contact": "Kontak",
     "primary": "Utama",
@@ -12,6 +13,34 @@
   },
   "BehindTheScenes": {
     "scroller": "Foto tim saat bekerja"
+  },
+  "ComingSoon": {
+    "label": "Segera hadir"
+  },
+  "Selection": {
+    "demoLabel": "Demo: klien memilih foto dari galerinya dan mengirim pilihannya ke Kayana",
+    "gallery": "Galerimu · {count} foto",
+    "selected": "{count} dipilih",
+    "select": "Pilih {name}",
+    "send": "Kirim pilihan",
+    "sent": "Terkirim ke Kayana",
+    "admin": "Admin Kayana",
+    "justNow": "baru saja",
+    "waiting": "Menunggu pilihan klien…",
+    "newSelection": "Pilihan baru diterima",
+    "photos": "foto",
+    "tryIt": "Ketuk fotonya untuk mencoba sendiri.",
+    "pause": "Jeda demo",
+    "play": "Putar demo",
+    "replay": "Ulangi demo"
+  },
+  "Albums": {
+    "whatsappMessage": "Halo Kayana Moment, saya ingin memesan album foto {size} × {size} cm.\n\nNama: \nTanggal sesi: ",
+    "length": "{size} cm",
+    "coverCaption": "Album tertutup: album persegi {size} × {size} cm dengan foto di sampulnya.",
+    "spreadCaption": "Album terbuka: halaman ganda selebar {size} cm.",
+    "choose": "Pilih album",
+    "album": "Album {n}"
   },
   "Testimonials": {
     "scroller": "Kutipan testimoni"

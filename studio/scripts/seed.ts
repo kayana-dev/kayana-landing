@@ -130,6 +130,18 @@ async function main() {
           body: 'Your graduation only happens once. The nerves, the laughter, the quiet pride in your parents’ eyes — these are the details that disappear fastest. A professional session doesn’t just give you photos. It gives you a way back to exactly how this day felt, for the rest of your life.',
           ctaLabel: 'Let’s capture it',
         },
+        // The photos are added in the Studio; each section stays off the site until they are
+        selection: {
+          title: headline('Pick your favourites, ', ['no list needed'], '.'),
+          body: 'Soon you’ll choose your photos straight from your online gallery. Tap the ones you love and send them to us in one go, with no file numbers to type out.',
+        },
+        albums: {
+          title: headline('Your day, ', ['bound'], '.'),
+          body: 'Your favourite frames, printed and bound in a square album with your photo on the cover. Order one after your session.',
+          size: 25,
+          ctaLabel: 'Order an album',
+          makerNote: 'Design your album online yourself, page by page.',
+        },
         testimonials: {
           eyebrow: 'What They Say',
           title: headline('Kind ', ['words'], '.'),
