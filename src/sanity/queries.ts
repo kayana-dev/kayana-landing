@@ -29,6 +29,8 @@ export const HOME_PAGE_QUERY = defineQuery(`{
   },
   "home": *[_type == "home" && _id == "home"][0]{
     projects { ${t("title")}, ${t("ctaLabel")}, ctaHref },
+    story { ${t("title")}, photos[]{ _key, ...${image} } },
+    behindTheScenes { ${t("title")}, photos[]{ _key, ...${image} } },
     testimonials { ${t("title")} },
     contact { ${t("title")} }
   },

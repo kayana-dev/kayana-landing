@@ -2,22 +2,25 @@
 
 import { stegaClean } from "next-sanity";
 import { useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { useReveal } from "@/hooks/useScrollAnimation";
 import { analyticsAttrs } from "@/lib/analytics";
 import Button from "@/components/ui/Button";
-import Headline from "@/components/ui/Headline";
 import Pill from "@/components/ui/Pill";
-import SanityImage from "@/components/ui/SanityImage";
+import Photo, { type PhotoItem } from "@/components/ui/Photo";
 import Section from "@/components/ui/Section";
-import type { Project, ProjectsHeader } from "@/sanity/content";
+import type { ProjectsHeader } from "@/sanity/content";
+
+export type GalleryPhoto = PhotoItem & { category: string | null };
 
 export default function Gallery({
+  title,
   header,
-  projects,
+  photos,
 }: {
+  title: ReactNode;
   header: ProjectsHeader | null;
-  projects: Project[];
+  photos: GalleryPhoto[];
 }) {
   // 0: with many photos the section is far taller than the screen, so no share of it would fit
   const { ref } = useReveal({ threshold: 0 });
@@ -25,19 +28,19 @@ export default function Gallery({
   const titleId = useId();
   const t = useTranslations("Projects");
 
-  // null shows every project
+  // null shows every photo
   // Category titles carry invisible edit markers in preview — compare the clean text
-  const filters = [null, ...new Set(projects.map((project) => stegaClean(project.category) ?? ""))];
-  const visibleProjects =
+  const filters = [null, ...new Set(photos.map((photo) => stegaClean(photo.category) ?? ""))];
+  const visiblePhotos =
     activeFilter === null
-      ? projects
-      : projects.filter((project) => stegaClean(project.category) === activeFilter);
+      ? photos
+      : photos.filter((photo) => stegaClean(photo.category) === activeFilter);
 
   return (
     <Section id="projects" ref={ref} labelledBy={titleId}>
       <div className="reveal mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <h2 id={titleId} className="type-title md:w-1/2">
-          <Headline value={header?.title} />
+          {title}
         </h2>
 
         <div className="flex flex-wrap gap-2">
@@ -61,11 +64,12 @@ export default function Gallery({
 
       {/* Columns keep every photo's own proportions, so sizes mix without cropping */}
       <div className="reveal columns-2 gap-2 md:columns-3" style={{ "--i": 1 } as React.CSSProperties}>
-        {visibleProjects.map((project) => (
-          <SanityImage
-            key={project._id}
-            image={project.image}
-            className="mb-2 h-auto w-full break-inside-avoid"
+        {visiblePhotos.map((photo) => (
+          <Photo
+            key={photo.key}
+            photo={photo}
+            className="mb-2 break-inside-avoid"
+            imageClassName="h-auto w-full"
             sizes="(max-width: 768px) 50vw, 33vw"
           />
         ))}

@@ -38,7 +38,7 @@ On ink or photos, derive tints with opacity: `text-paper/60` (secondary), `text-
 | Surface | Use | Limit |
 |---|---|---|
 | **Paper** (`tone="paper"`) | Default for every section | — |
-| **Ink** (`tone="ink"`) | Anchor sections for rhythm: currently the Footer | **Max two per page**, never adjacent |
+| **Ink** (`tone="ink"`) | Anchor sections for rhythm: currently Behind the scenes and the Footer | **Max two per page**, never adjacent |
 | **Photograph** | Full-bleed image plus a flat `bg-ink/75` or `bg-ink-pure/30` veil (Hero) | Image must carry the atmosphere; no gradients |
 
 ### Typography
@@ -133,6 +133,8 @@ Plain `type-meta` text on ink or photo surfaces: active locale in `paper`, the o
 ### Recurring patterns
 - **Section header row:** `type-title` on the left; controls or a button on the right, aligned to the bottom. See `Gallery.tsx`.
 - **Ruled columns:** equal columns separated by vertical hairlines, with no card chrome. See `Testimonials.tsx` (quotes).
+- **Photo slot:** use `Photo` for gallery-style images. Until real photos exist it shows a labelled dummy on preview builds (`src/lib/dummy-photos.ts`); production never shows dummies.
+- **Photo strip:** equal-height photos scrolling sideways on ink. See `BehindTheScenes.tsx`.
 - **Photo columns:** CSS columns with every photo in its own proportions, 0 radius, no overlay, title or number. See `Gallery.tsx`.
 
 ---

@@ -174,6 +174,86 @@ export type Home = {
     ctaHref?: string;
   };
   ctaPrimary?: CtaBlock;
+  story?: {
+    title?: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    title_id?: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    photos?: Array<{
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      alt_id?: string;
+      _type: "image";
+      _key: string;
+    }>;
+  };
+  behindTheScenes?: {
+    title?: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    title_id?: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    photos?: Array<{
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      alt_id?: string;
+      _type: "image";
+      _key: string;
+    }>;
+  };
   testimonials?: {
     eyebrow?: string;
     eyebrow_id?: string;
@@ -522,7 +602,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../src/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: {  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{    siteName, whatsappNumber, whatsappLabel, "bookingLabel": select($locale == "id" => coalesce(bookingLabel_id, bookingLabel), bookingLabel), email, instagram, location  },  "hero": *[_type == "hero" && _id == "hero"][0]{    "headline": select($locale == "id" => coalesce(headline_id, headline), headline),    "subline": select($locale == "id" => coalesce(subline_id, subline), subline),    background{  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),  hotspot,  crop,  asset->{ _id, metadata { lqip, dimensions { width, height } } }},    cutouts[]{  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),  hotspot,  crop,  asset->{ _id, metadata { lqip, dimensions { width, height } } }}  },  "home": *[_type == "home" && _id == "home"][0]{    projects { "title": select($locale == "id" => coalesce(title_id, title), title), "ctaLabel": select($locale == "id" => coalesce(ctaLabel_id, ctaLabel), ctaLabel), ctaHref },    testimonials { "title": select($locale == "id" => coalesce(title_id, title), title) },    contact { "title": select($locale == "id" => coalesce(title_id, title), title) }  },  "projects": *[_type == "project" && defined(image.asset)] | order(orderRank) {    _id, "title": select($locale == "id" => coalesce(title_id, title), title), "category": category->{ "title": select($locale == "id" => coalesce(title_id, title), title) }.title, image{  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),  hotspot,  crop,  asset->{ _id, metadata { lqip, dimensions { width, height } } }}  },  "testimonials": *[_type == "testimonial"] | order(orderRank) {    _id, "quote": select($locale == "id" => coalesce(quote_id, quote), quote), name, "occasion": select($locale == "id" => coalesce(occasion_id, occasion), occasion)  }}
+// Query: {  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{    siteName, whatsappNumber, whatsappLabel, "bookingLabel": select($locale == "id" => coalesce(bookingLabel_id, bookingLabel), bookingLabel), email, instagram, location  },  "hero": *[_type == "hero" && _id == "hero"][0]{    "headline": select($locale == "id" => coalesce(headline_id, headline), headline),    "subline": select($locale == "id" => coalesce(subline_id, subline), subline),    background{  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),  hotspot,  crop,  asset->{ _id, metadata { lqip, dimensions { width, height } } }},    cutouts[]{  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),  hotspot,  crop,  asset->{ _id, metadata { lqip, dimensions { width, height } } }}  },  "home": *[_type == "home" && _id == "home"][0]{    projects { "title": select($locale == "id" => coalesce(title_id, title), title), "ctaLabel": select($locale == "id" => coalesce(ctaLabel_id, ctaLabel), ctaLabel), ctaHref },    story { "title": select($locale == "id" => coalesce(title_id, title), title), photos[]{ _key, ...{  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),  hotspot,  crop,  asset->{ _id, metadata { lqip, dimensions { width, height } } }} } },    behindTheScenes { "title": select($locale == "id" => coalesce(title_id, title), title), photos[]{ _key, ...{  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),  hotspot,  crop,  asset->{ _id, metadata { lqip, dimensions { width, height } } }} } },    testimonials { "title": select($locale == "id" => coalesce(title_id, title), title) },    contact { "title": select($locale == "id" => coalesce(title_id, title), title) }  },  "projects": *[_type == "project" && defined(image.asset)] | order(orderRank) {    _id, "title": select($locale == "id" => coalesce(title_id, title), title), "category": category->{ "title": select($locale == "id" => coalesce(title_id, title), title) }.title, image{  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),  hotspot,  crop,  asset->{ _id, metadata { lqip, dimensions { width, height } } }}  },  "testimonials": *[_type == "testimonial"] | order(orderRank) {    _id, "quote": select($locale == "id" => coalesce(quote_id, quote), quote), name, "occasion": select($locale == "id" => coalesce(occasion_id, occasion), occasion)  }}
 export type HOME_PAGE_QUERY_RESULT = {
   settings: {
     siteName: string | null;
@@ -598,6 +678,70 @@ export type HOME_PAGE_QUERY_RESULT = {
       }> | null;
       ctaLabel: string | null;
       ctaHref: string | null;
+    } | null;
+    story: {
+      title: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "normal";
+        listItem?: never;
+        markDefs?: null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }> | null;
+      photos: Array<{
+        _key: string;
+        alt: string | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        asset: {
+          _id: string;
+          metadata: {
+            lqip: string | null;
+            dimensions: {
+              width: number | null;
+              height: number | null;
+            } | null;
+          } | null;
+        } | null;
+      }> | null;
+    } | null;
+    behindTheScenes: {
+      title: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "normal";
+        listItem?: never;
+        markDefs?: null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }> | null;
+      photos: Array<{
+        _key: string;
+        alt: string | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        asset: {
+          _id: string;
+          metadata: {
+            lqip: string | null;
+            dimensions: {
+              width: number | null;
+              height: number | null;
+            } | null;
+          } | null;
+        } | null;
+      }> | null;
     } | null;
     testimonials: {
       title: Array<{
@@ -679,7 +823,7 @@ export type SEO_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '{\n  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    siteName, whatsappNumber, whatsappLabel, "bookingLabel": select($locale == "id" => coalesce(bookingLabel_id, bookingLabel), bookingLabel), email, instagram, location\n  },\n  "hero": *[_type == "hero" && _id == "hero"][0]{\n    "headline": select($locale == "id" => coalesce(headline_id, headline), headline),\n    "subline": select($locale == "id" => coalesce(subline_id, subline), subline),\n    background{\n  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n},\n    cutouts[]{\n  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n}\n  },\n  "home": *[_type == "home" && _id == "home"][0]{\n    projects { "title": select($locale == "id" => coalesce(title_id, title), title), "ctaLabel": select($locale == "id" => coalesce(ctaLabel_id, ctaLabel), ctaLabel), ctaHref },\n    testimonials { "title": select($locale == "id" => coalesce(title_id, title), title) },\n    contact { "title": select($locale == "id" => coalesce(title_id, title), title) }\n  },\n  "projects": *[_type == "project" && defined(image.asset)] | order(orderRank) {\n    _id, "title": select($locale == "id" => coalesce(title_id, title), title), "category": category->{ "title": select($locale == "id" => coalesce(title_id, title), title) }.title, image{\n  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n}\n  },\n  "testimonials": *[_type == "testimonial"] | order(orderRank) {\n    _id, "quote": select($locale == "id" => coalesce(quote_id, quote), quote), name, "occasion": select($locale == "id" => coalesce(occasion_id, occasion), occasion)\n  }\n}': HOME_PAGE_QUERY_RESULT;
+    '{\n  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    siteName, whatsappNumber, whatsappLabel, "bookingLabel": select($locale == "id" => coalesce(bookingLabel_id, bookingLabel), bookingLabel), email, instagram, location\n  },\n  "hero": *[_type == "hero" && _id == "hero"][0]{\n    "headline": select($locale == "id" => coalesce(headline_id, headline), headline),\n    "subline": select($locale == "id" => coalesce(subline_id, subline), subline),\n    background{\n  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n},\n    cutouts[]{\n  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n}\n  },\n  "home": *[_type == "home" && _id == "home"][0]{\n    projects { "title": select($locale == "id" => coalesce(title_id, title), title), "ctaLabel": select($locale == "id" => coalesce(ctaLabel_id, ctaLabel), ctaLabel), ctaHref },\n    story { "title": select($locale == "id" => coalesce(title_id, title), title), photos[]{ _key, ...{\n  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n} } },\n    behindTheScenes { "title": select($locale == "id" => coalesce(title_id, title), title), photos[]{ _key, ...{\n  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n} } },\n    testimonials { "title": select($locale == "id" => coalesce(title_id, title), title) },\n    contact { "title": select($locale == "id" => coalesce(title_id, title), title) }\n  },\n  "projects": *[_type == "project" && defined(image.asset)] | order(orderRank) {\n    _id, "title": select($locale == "id" => coalesce(title_id, title), title), "category": category->{ "title": select($locale == "id" => coalesce(title_id, title), title) }.title, image{\n  "alt": select($locale == "id" => coalesce(alt_id, alt), alt),\n  hotspot,\n  crop,\n  asset->{ _id, metadata { lqip, dimensions { width, height } } }\n}\n  },\n  "testimonials": *[_type == "testimonial"] | order(orderRank) {\n    _id, "quote": select($locale == "id" => coalesce(quote_id, quote), quote), name, "occasion": select($locale == "id" => coalesce(occasion_id, occasion), occasion)\n  }\n}': HOME_PAGE_QUERY_RESULT;
     '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n  siteName, whatsappNumber, email, instagram, location,\n  seo { "title": select($locale == "id" => coalesce(title_id, title), title), "description": select($locale == "id" => coalesce(description_id, description), description), "ogImage": ogImage.asset->url }\n}': SEO_QUERY_RESULT;
   }
 }
