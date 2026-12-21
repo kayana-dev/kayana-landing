@@ -69,7 +69,7 @@ async function main() {
       whatsappLabel: '+62 896-0662-0616',
       bookingLabel: 'Book a Session',
       email: 'hello@kayanamoment.com',
-      instagram: 'kayanamoment',
+      instagram: 'kayana.moment',
       location: 'Bali, Indonesia',
       seo: {
         title: 'Kayana Moment — Graduation Photography Agency',
@@ -117,7 +117,7 @@ async function main() {
           blurb:
             'A visual journey through graduation moments captured with creativity and precision — each frame preserving the weight of the day.',
           ctaLabel: 'Explore more',
-          ctaHref: 'https://instagram.com/kayanamoment',
+          ctaHref: 'https://instagram.com/kayana.moment',
         },
         ctaPrimary: {
           _type: 'ctaBlock',

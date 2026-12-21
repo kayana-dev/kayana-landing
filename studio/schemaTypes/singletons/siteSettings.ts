@@ -62,7 +62,7 @@ export const siteSettings = defineType({
       name: 'instagram',
       title: 'Instagram handle',
       type: 'string',
-      description: 'Without the @, e.g. kayanamoment',
+      description: 'Without the @, e.g. kayana.moment',
       group: 'contact',
       validation: (rule) =>
         rule
