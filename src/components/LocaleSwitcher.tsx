@@ -23,6 +23,7 @@ export default function LocaleSwitcher({ className = "" }: { className?: string 
           <Link
             href="/"
             locale={locale}
+            prefetch={false}
             scroll={false}
             lang={locale}
             hrefLang={locale}

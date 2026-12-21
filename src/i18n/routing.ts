@@ -5,8 +5,9 @@ export const routing = defineRouting({
   locales: ["id", "en"],
   defaultLocale: "id",
   localePrefix: "as-needed",
-  // Remember a manual switch for a year
-  localeCookie: { maxAge: 60 * 60 * 24 * 365 },
+  // Always default to Indonesian on `/` regardless of browser Accept-Language or cookies
+  localeDetection: false,
+  localeCookie: false,
   // hreflang comes from the page metadata and sitemap instead of a response header
   alternateLinks: false,
 });

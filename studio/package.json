@@ -9,6 +9,7 @@
     "deploy": "sanity deploy",
     "typegen": "sanity schema extract --path ./schema.json --force && sanity typegen generate",
     "seed": "sanity exec scripts/seed.ts --with-user-token",
+    "seed:testimonials": "sanity exec scripts/seed-testimonials.ts --with-user-token",
     "translate:id": "sanity exec scripts/translate-id.ts --with-user-token"
   },
   "dependencies": {

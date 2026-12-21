@@ -44,7 +44,7 @@ export const HOME_PAGE_QUERY = defineQuery(`{
   "projects": *[_type == "project" && defined(image.asset)] | order(orderRank) {
     _id, image${image}
   },
-  "testimonials": *[_type == "testimonial"] | order(orderRank) {
+  "testimonials": *[_type == "testimonial"] | order(orderRank)[0...9] {
     _id, ${t("quote")}, name, ${t("occasion")}
   }
 }`);
