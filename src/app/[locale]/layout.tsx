@@ -76,7 +76,7 @@ export default async function RootLayout({
         className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
-        <SanityLive />
+        {isDraft && <SanityLive />}
         {isDraft ? <VisualEditing /> : <Analytics />}
       </body>
     </html>

@@ -27,7 +27,7 @@ const SELECTION_PHOTOS = 6;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const { data } = await sanityFetch({ query: SEO_QUERY, params: { locale }, stega: false });
+  const { data } = await sanityFetch({ query: SEO_QUERY, params: { locale }, stega: false, tags: ["sanity"] });
 
   const title = data?.seo?.title ?? data?.siteName ?? undefined;
   const description = data?.seo?.description ?? undefined;
@@ -57,8 +57,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const locale = await getLocale();
   const [{ data }, { data: seo }] = await Promise.all([
-    sanityFetch({ query: HOME_PAGE_QUERY, params: { locale } }),
-    sanityFetch({ query: SEO_QUERY, params: { locale }, stega: false }),
+    sanityFetch({ query: HOME_PAGE_QUERY, params: { locale }, tags: ["sanity"] }),
+    sanityFetch({ query: SEO_QUERY, params: { locale }, stega: false, tags: ["sanity"] }),
   ]);
   const { settings, hero, home, projects, testimonials } = data;
 

@@ -15,7 +15,7 @@ CI (`.github/workflows/ci.yml`) runs on every PR and on pushes to `main`: lint, 
 
 ## Content (Sanity)
 
-Editors use the hosted Studio at **https://kayanamoment.sanity.studio** (also listed in the Sanity Dashboard). Publishing updates the live site within seconds. No redeploy needed. The **Presentation** tab shows the site with click-to-edit overlays.
+Editors use the hosted Studio at **https://kayanamoment.sanity.studio** (also listed in the Sanity Dashboard). Publishing updates the live site within seconds through the publish webhook (see below). No redeploy needed. The **Presentation** tab shows the site with click-to-edit overlays.
 
 To work on the Studio itself:
 
@@ -47,7 +47,23 @@ To add a locale, extend `src/i18n/routing.ts` and `locales.ts`, add a messages f
 
 ## Deploying (Vercel)
 
-Set these Environment Variables in the Vercel project (Production **and** Preview): `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_API_READ_TOKEN`, `NEXT_PUBLIC_SANITY_STUDIO_URL` (values in `.env.example`). `https://kayanamoment.vercel.app` is already allowed in Sanity CORS and is the Studio's preview URL. Canonical URLs, the sitemap and share images follow the project's Vercel production domain (`src/lib/site.ts`); set `NEXT_PUBLIC_SITE_URL` only to override it. When a custom domain is added, redeploy, run `npx sanity cors add https://<domain> --credentials` and update `studio/sanity.config.ts`.
+Set these Environment Variables in the Vercel project (Production **and** Preview): `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_API_READ_TOKEN`, `NEXT_PUBLIC_SANITY_STUDIO_URL`, `SANITY_REVALIDATE_SECRET` (values in `.env.example`). `https://kayanamoment.vercel.app` is already allowed in Sanity CORS and is the Studio's preview URL. Canonical URLs, the sitemap and share images follow the project's Vercel production domain (`src/lib/site.ts`); set `NEXT_PUBLIC_SITE_URL` only to override it. When a custom domain is added, redeploy, run `npx sanity cors add https://<domain> --credentials`, and update `studio/sanity.config.ts` and the webhook URL below.
+
+### Publish webhook
+
+Published content is cached until `/api/revalidate` expires it. Create the webhook once in sanity.io/manage → project → API → Webhooks:
+
+- **URL:** `https://kayanamoment.vercel.app/api/revalidate`
+- **Dataset:** `production`
+- **Trigger on:** Create, Update, Delete
+- **Filter:** `_type in ["siteSettings", "hero", "about", "home", "project", "category", "testimonial", "sanity.imageAsset"]`
+- **Projection:** `{_type}`
+- **HTTP method:** POST
+- **API version:** `v2026-10-01` (matches `src/sanity/env.ts`)
+- **Secret:** a random string; set the same value as `SANITY_REVALIDATE_SECRET` in Vercel (Production)
+- Leave drafts and versions off.
+
+The webhook is the only thing that refreshes published content: fetches are cached indefinitely (`next-sanity`'s `sanityFetch` sets `revalidate: false`). If a delivery fails, published edits stay hidden until it succeeds. To recover, open the webhook's attempt log in sanity.io/manage and resend the failed delivery. Preview deployments get no webhook, so outside draft mode their published content can be stale. Preview content through draft mode (the Studio's Presentation tool), where `<SanityLive />` keeps it live.
 
 ## Analytics
 
