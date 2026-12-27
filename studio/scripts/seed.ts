@@ -74,7 +74,7 @@ async function main() {
       seo: {
         title: 'Kayana Moment — Graduation Photography Agency',
         description:
-          'We make your Graduation effortlessly captured. Professional graduation photography, portraits, and event coverage.',
+          'We make your graduation effortlessly captured. Professional graduation photography, portraits, and event coverage.',
       },
     }),
     {

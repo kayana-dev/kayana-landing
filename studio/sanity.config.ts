@@ -23,10 +23,15 @@ export default defineConfig({
       resolve,
       // Hosted Studio previews production; `sanity dev` reads .env.development → localhost
       previewUrl: {
-        initial: process.env.SANITY_STUDIO_PREVIEW_URL || 'https://kayanamoment.vercel.app',
+        initial: process.env.SANITY_STUDIO_PREVIEW_URL || 'https://kayanamoment.com',
         previewMode: {enable: '/api/draft-mode/enable'},
       },
-      allowOrigins: ['http://localhost:*', 'https://kayanamoment.vercel.app'],
+      allowOrigins: [
+        'http://localhost:*',
+        'https://kayanamoment.com',
+        'https://www.kayanamoment.com',
+        'https://kayanamoment.vercel.app',
+      ],
     }),
     structureTool({structure}),
     visionTool(),
