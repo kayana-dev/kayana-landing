@@ -31,7 +31,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const [{ data }, roman, italic] = await Promise.all([
-    sanityFetch({ query: HOME_PAGE_QUERY, params: { locale }, stega: false }),
+    sanityFetch({ query: HOME_PAGE_QUERY, params: { locale }, stega: false, tags: ["sanity"] }),
     font("Fraunces-Roman-Display.ttf"),
     font("Fraunces-Italic-Display.ttf"),
   ]);
