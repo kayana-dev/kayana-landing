@@ -10,6 +10,15 @@ export type AnalyticsEvents = {
   explore_more_click: Record<string, never>;
   album_order_click: Record<string, never>;
   locale_switch: { locale: string };
+  gift_page_view: { source: string; visitorId: string };
+  gift_opened: { source: string; quoteId: string; visitorId: string; isReroll: boolean };
+  gift_save_story: {
+    source: string;
+    quoteId: string;
+    visitorId: string;
+    method: "share" | "download" | "preview";
+  };
+  gift_claim_wa: { source: string; quoteId: string; visitorId: string; promoCode: string };
 };
 
 export type AnalyticsEvent = keyof AnalyticsEvents;

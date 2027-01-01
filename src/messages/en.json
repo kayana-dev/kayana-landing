@@ -60,5 +60,31 @@
   "Meta": {
     "title": "Kayana Moment — Graduation Photography",
     "description": "Professional graduation photography, portraits, and event coverage."
+  },
+  "Gift2027": {
+    "metaTitle": "New Year Gift 2027",
+    "metaDescription": "Open a quiet 2027 keepsake note from Kayana Moment — a warm wish for your graduation year & early-bird sessions.",
+    "badge": "a small keepsake",
+    "spatialNote": "Time moves. Light shifts. The moment stays.",
+    "headline": "A small keepsake for <em>early 2027.</em>",
+    "subcopy": "Tap to reveal your New Year note & an early-bird gift for 2027 Graduation sessions.",
+    "openAriaLabel": "Tap to reveal your 2027 New Year note",
+    "openButton": "Open gift",
+    "openingStatus": "opening your 2027 note…",
+    "revealedAnchor": "moments.",
+    "visitorIdLabel": "Unique device number {id}",
+    "promoLabel": "CODE",
+    "signature": "— Kayana Moment, 2027",
+    "claimWhatsapp": "Claim Graduation Discount via WhatsApp",
+    "saveStory": "Save for IG Story",
+    "generatingStory": "Preparing 9:16…",
+    "storySaved": "IG Story card saved",
+    "rerollButton": "Read another note",
+    "previewTitle": "READY FOR IG STORY · 9:16",
+    "previewAlt": "Kayana Moment 2027 New Year photo quote preview for Instagram Story",
+    "previewInstruction": "Press and hold the image above, then select Save to Photos / Save Image.",
+    "previewDownload": "Download PNG (9:16)",
+    "previewClose": "Close preview",
+    "homeAriaLabel": "Return to Kayana Moment home page"
   }
 }
