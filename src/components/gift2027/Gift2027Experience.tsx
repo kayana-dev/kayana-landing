@@ -105,8 +105,9 @@ function readCampaignSource(): string | null {
 
 /**
  * Interactive New Year 2027 campaign experience for `/gift-2027`.
- * Full-bleed warm slow-shutter Kayana photograph with asymmetric editorial
- * typography set directly onto the frame (no boxed card chrome).
+ * Idle state lets the full-bleed warm slow-shutter photograph breathe;
+ * revealed state softly blurs the backdrop to spotlight a Clear Frost
+ * glassmorphism chat bubble from Kayana Moment.
  */
 export default function Gift2027Experience({
   siteName,
@@ -137,6 +138,7 @@ export default function Gift2027Experience({
 
   const openTimerRef = useRef<number | null>(null);
   const pageViewTrackedRef = useRef(false);
+  const storyCacheRef = useRef<{ key: string; card: RenderedStoryCard } | null>(null);
 
   const activeQuote = sessionQuote ?? storedQuote;
   const visitorId = storedVisitorId ?? sessionVisitorId;
@@ -185,6 +187,7 @@ export default function Gift2027Experience({
       setSessionVisitorId(activeVisitorId);
       setStoryStatus(null);
       setPreviewCard(null);
+      storyCacheRef.current = null;
       setOpeningPhase(true);
 
       openTimerRef.current = window.setTimeout(() => {
@@ -220,22 +223,31 @@ export default function Gift2027Experience({
 
     try {
       const activeVisitorId = visitorId ?? ensurePersistedVisitorId();
-      const card = await renderGiftStoryCard({
-        quote: activeQuote.text[locale],
-        visitorId: activeVisitorId,
-        gloss: activeQuote.gloss[locale],
-        anchorTitle: t("revealedAnchor"),
-        locale,
-        siteName,
-        signatureText: t("signature"),
-      });
+      const cacheKey = `${activeQuote.id}:${activeVisitorId}:${locale}`;
+      const card =
+        storyCacheRef.current?.key === cacheKey
+          ? storyCacheRef.current.card
+          : await renderGiftStoryCard({
+              quote: activeQuote.text[locale],
+              visitorId: activeVisitorId,
+              locale,
+              siteName,
+              signatureText: t("signature"),
+            });
+
+      storyCacheRef.current = { key: cacheKey, card };
 
       const file = new File([card.blob], card.filename, { type: "image/png" });
-      const canShareFile =
-        typeof navigator !== "undefined" &&
-        typeof navigator.share === "function" &&
-        typeof navigator.canShare === "function" &&
-        navigator.canShare({ files: [file] });
+      let canShareFile = false;
+      try {
+        canShareFile =
+          typeof navigator !== "undefined" &&
+          typeof navigator.share === "function" &&
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [file] });
+      } catch {
+        canShareFile = false;
+      }
 
       if (canShareFile) {
         try {
@@ -312,13 +324,14 @@ export default function Gift2027Experience({
           alt={GIFT_2027_CONFIG.BACKDROP_PHOTO.alt[locale]}
           fill
           priority
+          quality={90}
           sizes="100vw"
-          className={`object-cover object-center transition-transform duration-1000 ${
+          className={`object-cover object-center ${
             phase === "opening"
               ? "gift-photo-release"
               : phase === "idle"
                 ? "gift-photo-idle"
-                : "scale-105"
+                : "gift-photo-revealed"
           }`}
         />
         {/* Subtle horizontal slow-shutter light-echo layer */}
@@ -326,13 +339,18 @@ export default function Gift2027Experience({
           src={GIFT_2027_CONFIG.BACKDROP_PHOTO.url}
           alt=""
           fill
+          quality={75}
           sizes="100vw"
-          className="gift-photo-echo object-cover object-center opacity-25 mix-blend-screen"
+          className={`object-cover object-center mix-blend-screen ${
+            phase === "revealed"
+              ? "gift-photo-echo-revealed"
+              : "gift-photo-echo opacity-25"
+          }`}
         />
-        {/* Flat monochrome veil (DESIGN.md: flat veil only, never gradient scrims) */}
+        {/* Flat monochrome veil (lighter when revealed so warm light refracts through the glass) */}
         <div
           className={`absolute inset-0 transition-colors duration-700 ${
-            phase === "revealed" ? "bg-ink-pure/55" : "bg-ink-pure/45"
+            phase === "revealed" ? "gift-veil-revealed" : "bg-ink-pure/45"
           }`}
         />
         {/* Brief warm exposure pulse during shutter release */}
@@ -342,7 +360,7 @@ export default function Gift2027Experience({
       </div>
 
       {/* ── Foreground Editorial Frame ── */}
-      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-3xl flex-col justify-between px-6 py-6 sm:px-10 md:py-10">
+      <div className="gift-safe-frame relative z-10 mx-auto flex w-full max-w-xl flex-col justify-between px-6 pt-6 sm:px-10 md:pt-10">
         {/* Top quiet editorial margin */}
         <header className="flex items-baseline justify-between gap-4">
           <a
@@ -352,13 +370,11 @@ export default function Gift2027Experience({
           >
             {siteName}
           </a>
-          <div className="flex items-baseline gap-3 text-right">
-            <span className="type-meta text-paper/70">{GIFT_2027_CONFIG.DATE_STAMP}</span>
-          </div>
+          <span className="type-meta text-paper/75">{GIFT_2027_CONFIG.DATE_STAMP}</span>
         </header>
 
         {/* Main interactive photographic stage */}
-        <main id="main" className="flex flex-1 flex-col justify-between pt-8 pb-2 sm:pt-10">
+        <main id="main" className="flex flex-1 flex-col justify-between pt-5 pb-2 sm:pt-8">
           {/* STATE A: Idle — let the warm slow-shutter portrait breathe */}
           {phase === "idle" && (
             <>
@@ -414,14 +430,14 @@ export default function Gift2027Experience({
             </div>
           )}
 
-          {/* STATE C: Revealed — asymmetric photo-zine note printed directly on the photograph */}
+          {/* STATE C: Revealed — Clear Frost glassmorphism chat bubble over softly blurred photo */}
           {phase === "revealed" && activeQuote && (
             <>
-              {/* Upper photographic breathing room with subtle unique device ID */}
-              <div className="flex items-center justify-between pt-2">
+              {/* Upper quiet metadata row */}
+              <div className="flex items-center justify-between pt-1">
                 {visitorId ? (
                   <span
-                    className="type-meta text-paper/55"
+                    className="type-meta text-paper/60"
                     aria-label={t("visitorIdLabel", { id: visitorId })}
                   >
                     #{visitorId}
@@ -429,44 +445,44 @@ export default function Gift2027Experience({
                 ) : (
                   <span />
                 )}
-                <GiftBoxIcon state="open" className="h-5 w-5 text-paper/65" />
+                <GiftBoxIcon state="open" className="h-5 w-5 text-paper/70" />
               </div>
 
-              {/* Lower-left editorial keepsake typography (smaller, refined reading scale) */}
-              <article className="mt-auto w-full pt-10 pb-2">
-                <div
-                  className="gift-note-enter flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
+              {/* Centerpiece Clear Frost glass bubble (asymmetric corner, clean typography) */}
+              <section className="my-auto flex w-full flex-col items-center py-6 sm:py-8">
+                <article
+                  className="gift-note-enter gift-glass-bubble w-full max-w-md px-6 py-6 sm:px-7 sm:py-7"
                   style={{ "--i": 0 } as CSSProperties}
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-3">
-                    <h1 className="type-title text-paper">{t("revealedAnchor")}</h1>
-                    <span className="type-meta text-paper/70">{activeQuote.gloss[locale]}</span>
+                  <div className="relative z-10">
+                    <p className="type-meta uppercase tracking-widest text-paper/85">
+                      {siteName}
+                    </p>
+
+                    <blockquote className="type-body mt-5 text-paper">
+                      {activeQuote.text[locale]}
+                    </blockquote>
+
+                    <footer className="mt-6 border-t border-paper/20 pt-3.5">
+                      <span className="type-meta text-paper/70">{t("signature")}</span>
+                    </footer>
                   </div>
-                  <span className="type-meta text-paper/85">
+                </article>
+              </section>
+
+              {/* Bottom Action Stack — Promo code + WhatsApp CTA + IG Story export */}
+              <div
+                className="gift-note-enter w-full pt-2"
+                style={{ "--i": 1 } as CSSProperties}
+              >
+                <div className="mb-3.5 flex items-baseline justify-between gap-3 border-t border-paper/25 pt-3.5">
+                  <span className="type-meta text-paper/90">
                     {t("promoLabel")} · {GIFT_2027_CONFIG.PROMO_CODE}
                   </span>
-                </div>
-
-                <blockquote
-                  className="gift-note-enter type-body mt-4 max-w-md text-paper/95 sm:type-subheading"
-                  style={{ "--i": 1 } as CSSProperties}
-                >
-                  {activeQuote.text[locale]}
-                </blockquote>
-
-                <div
-                  className="gift-note-enter mt-5 flex items-baseline justify-between gap-3 border-t border-paper/30 pt-4"
-                  style={{ "--i": 2 } as CSSProperties}
-                >
-                  <span className="type-caption text-paper/85">{t("signature")}</span>
                   <span className="type-meta text-paper/55">{GIFT_2027_CONFIG.SITE_DOMAIN}</span>
                 </div>
 
-                {/* Action Stack — WhatsApp booking CTA + IG Story export */}
-                <div
-                  className="gift-note-enter mt-5 flex flex-col items-start gap-3.5"
-                  style={{ "--i": 3 } as CSSProperties}
-                >
+                <div className="flex flex-col items-start gap-3.5">
                   <Button
                     href={waHref}
                     target="_blank"
@@ -485,25 +501,29 @@ export default function Gift2027Experience({
                     {t("claimWhatsapp")}
                   </Button>
 
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <Button
-                      variant="link"
-                      tone="ink"
-                      onClick={handleSaveStory}
-                      className="text-paper/90"
-                    >
-                      {isGeneratingStory ? t("generatingStory") : t("saveStory")}
-                    </Button>
-
-                    {GIFT_2027_CONFIG.ALLOW_REROLL && (
-                      <button
-                        type="button"
-                        onClick={() => openGift(true)}
-                        className="link-underline type-caption cursor-pointer text-paper/65 transition-colors hover:text-paper"
+                  <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                      <Button
+                        variant="link"
+                        tone="ink"
+                        onClick={handleSaveStory}
+                        className="text-paper/90"
                       >
-                        {t("rerollButton")}
-                      </button>
-                    )}
+                        {isGeneratingStory ? t("generatingStory") : t("saveStory")}
+                      </Button>
+
+                      {GIFT_2027_CONFIG.ALLOW_REROLL && (
+                        <button
+                          type="button"
+                          onClick={() => openGift(true)}
+                          className="link-underline type-caption cursor-pointer text-paper/65 transition-colors hover:text-paper"
+                        >
+                          {t("rerollButton")}
+                        </button>
+                      )}
+                    </div>
+
+                    <span className="type-meta text-paper/50">9:16 PNG</span>
                   </div>
 
                   {storyStatus && (
@@ -512,7 +532,7 @@ export default function Gift2027Experience({
                     </p>
                   )}
                 </div>
-              </article>
+              </div>
             </>
           )}
         </main>

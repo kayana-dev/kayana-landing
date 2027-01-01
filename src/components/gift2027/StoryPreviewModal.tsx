@@ -119,6 +119,7 @@ export default function StoryPreviewModal({
             <img
               src={card.dataUrl}
               alt={t("previewAlt")}
+              decoding="async"
               className="block h-auto w-full select-auto"
             />
           </div>
