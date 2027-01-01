@@ -60,5 +60,30 @@
   "Meta": {
     "title": "Kayana Moment — Fotografi Wisuda",
     "description": "Fotografi wisuda profesional, potret, dan dokumentasi acara."
+  },
+  "Gift2027": {
+    "metaTitle": "Kado Tahun Baru 2027",
+    "metaDescription": "Buka catatan awal 2027 dari Kayana Moment — pesan hangat untuk perjalanan wisudamu & early bird sesi Wisuda 2027.",
+    "badge": "kado kecil",
+    "spatialNote": "Waktu bergerak. Cahaya bergeser. Momen tetap tinggal.",
+    "headline": "Sebuah kado kecil untuk <em>awal 2027.</em>",
+    "subcopy": "Sentuh untuk membuka catatan tahun barumu & potongan early bird sesi Wisuda 2027.",
+    "openAriaLabel": "Sentuh untuk membuka kado dan pesan Tahun Baru 2027",
+    "openButton": "Buka kado",
+    "openingStatus": "membuka catatan 2027…",
+    "visitorIdLabel": "Nomor unik perangkat {id}",
+    "promoLabel": "KODE",
+    "signature": "— Kayana Moment, 2027",
+    "claimWhatsapp": "Klaim Diskon Wisuda via WhatsApp",
+    "saveStory": "Simpan untuk IG Story",
+    "generatingStory": "Menyiapkan 9:16…",
+    "storySaved": "Kartu IG Story tersimpan",
+    "rerollButton": "Buka catatan lain",
+    "previewTitle": "SIAP UNTUK IG STORY · 9:16",
+    "previewAlt": "Pratinjau kartu foto quote Tahun Baru 2027 Kayana Moment untuk Instagram Story",
+    "previewInstruction": "Tekan lama gambar di atas lalu pilih Simpan ke Foto / Save Image.",
+    "previewDownload": "Unduh PNG (9:16)",
+    "previewClose": "Tutup pratinjau",
+    "homeAriaLabel": "Kembali ke beranda Kayana Moment"
   }
 }

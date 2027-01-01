@@ -299,6 +299,127 @@
   display: none;
 }
 
+/* ─── /gift-2027 photographic slow-shutter choreography ─────────────────────── */
+
+@keyframes gift-shutter-breath {
+  0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); }
+  50%      { transform: scale(1.06) translate3d(-8px, -2px, 0); }
+}
+
+@keyframes gift-shutter-echo {
+  0%, 100% { transform: scale(1.04) translate3d(10px, 0, 0); opacity: 0.22; }
+  50%      { transform: scale(1.08) translate3d(-12px, 0, 0); opacity: 0.34; }
+}
+
+@keyframes gift-shutter-release {
+  0%   { transform: scale(1.04) translate3d(0, 0, 0); }
+  38%  { transform: scale(1.09) translate3d(-14px, 0, 0); }
+  100% { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+
+@keyframes gift-shutter-veil {
+  0%   { opacity: 0; }
+  35%  { opacity: 0.22; }
+  100% { opacity: 0; }
+}
+
+@keyframes gift-note-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gift-photo-idle {
+  animation: gift-shutter-breath 14s var(--ease-editorial) infinite;
+}
+
+.gift-photo-revealed {
+  transform: scale(1.08);
+  filter: blur(4.5px) saturate(1.06);
+  transition:
+    transform 800ms var(--ease-editorial),
+    filter 650ms var(--ease-editorial);
+}
+
+.gift-photo-echo {
+  animation: gift-shutter-echo 11s var(--ease-editorial) infinite;
+}
+
+.gift-photo-echo-revealed {
+  transform: scale(1.09) translate3d(7px, 0, 0);
+  opacity: 0.14;
+  filter: blur(6px);
+  transition:
+    opacity 650ms var(--ease-editorial),
+    filter 650ms var(--ease-editorial);
+}
+
+.gift-veil-revealed {
+  background-color: rgba(10, 9, 8, 0.34);
+}
+
+.gift-photo-release {
+  animation: gift-shutter-release 760ms var(--ease-editorial) both;
+}
+
+.gift-shutter-flash {
+  animation: gift-shutter-veil 760ms var(--ease-editorial) both;
+}
+
+.gift-note-enter {
+  animation: gift-note-enter 680ms var(--ease-editorial) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* Clear Frost glassmorphism chat bubble (asymmetric corner, zero outer shadow bleed) */
+.gift-glass-bubble {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px 20px 20px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.06) 52%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+/* Subtle diagonal glass sheen strictly clipped inside the bubble */
+.gift-glass-bubble::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(255, 255, 255, 0) 65%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .gift-glass-bubble {
+    background: rgba(16, 13, 11, 0.76);
+  }
+}
+
+.gift-safe-frame {
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
 /* ─── Reduced motion ──────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
@@ -307,7 +428,12 @@
   }
 
   .anim-fade,
-  .anim-rise {
+  .anim-rise,
+  .gift-photo-idle,
+  .gift-photo-echo,
+  .gift-photo-release,
+  .gift-shutter-flash,
+  .gift-note-enter {
     animation: none !important;
   }
 
@@ -319,7 +445,9 @@
   }
 
   .link-underline::after,
-  .media-zoom {
+  .media-zoom,
+  .gift-photo-revealed,
+  .gift-photo-echo-revealed {
     transition: none;
   }
 
